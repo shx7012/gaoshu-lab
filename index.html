@@ -1,0 +1,4176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>高数通关实验室 · 大一上半学期零基础图解与无限变型题库</title>
+  <style>
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --surface-hover: #e8eef7;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+  --accent: #0d9488;
+  --accent-soft: #f0fdfa;
+  --accent-border: #99f6e4;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --success-border: #bbf7d0;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --radius: 14px;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html.dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-soft: #1e293b;
+  --surface-hover: #273549;
+  --border: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --primary-border: rgba(96, 165, 250, 0.36);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-border: rgba(45, 212, 191, 0.34);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.15);
+  --purple-border: rgba(167, 139, 250, 0.36);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.34);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.34);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --success-border: rgba(74, 222, 128, 0.34);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 15.5px;
+  overflow-x: hidden;
+  transition: background 0.2s, color 0.2s;
+}
+button, input, label { touch-action: manipulation; }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--purple));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-math);
+  font-size: 21px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.brand-name { font-weight: 800; font-size: 16px; line-height: 1.2; }
+.brand-sub { font-size: 11.5px; color: var(--muted); }
+
+.main-nav { display: flex; align-items: center; gap: 4px; }
+.nav-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.nav-tab:hover { background: var(--surface-soft); color: var(--text); }
+.nav-tab.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+.badge-count {
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: 999px;
+  line-height: 18px;
+}
+
+.action-btn, .btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.action-btn:hover, .btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.92; color: #fff; }
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover { opacity: 0.92; color: #fff; }
+.btn-purple {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.btn-purple:hover { opacity: 0.92; color: #fff; }
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-only { display: none; }
+
+/* Main Container */
+.app-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.view { display: none; animation: fadeIn 0.2s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.card-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+/* Hero */
+.hero-banner {
+  background: linear-gradient(135deg, var(--primary-soft), var(--purple-soft) 52%, var(--accent-soft));
+  border: 1px solid var(--primary-border);
+  border-radius: 20px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hero-banner h1 { margin: 6px 0 8px; font-size: clamp(22px, 3vw, 32px); line-height: 1.25; }
+.hero-banner p { margin: 0 0 16px; color: var(--muted); max-width: 650px; }
+.pill-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+}
+
+/* Stat Cards */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.stat-value { font-size: 26px; font-weight: 800; font-family: var(--font-mono); margin: 4px 0 2px; }
+.stat-sub { font-size: 12px; color: var(--muted); }
+
+/* Chapter Quick Cards */
+.ch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.ch-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.ch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ch-title { font-weight: 700; font-size: 15.5px; }
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
+
+/* Math Typography */
+.m { font-family: var(--font-math); font-style: italic; font-size: 1.07em; padding: 0 1px; }
+.rm { font-style: normal; font-family: var(--font-math); }
+.math-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  text-align: center;
+  font-family: var(--font-math);
+  font-size: 18px;
+  overflow-x: auto;
+  line-height: 1.9;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 3px;
+  font-size: 0.92em;
+  line-height: 1.25;
+}
+.frac > .num { border-bottom: 1.4px solid currentColor; padding: 0 4px 2px; }
+.frac > .den { padding: 2px 4px 0; }
+.lim {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  margin-right: 4px;
+  font-style: normal;
+}
+.lim > .op { font-size: 1em; }
+.lim > .sub { font-size: 0.65em; font-style: italic; }
+.intg {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 3px;
+  font-style: normal;
+}
+.intg .sym { font-size: 1.55em; line-height: 1; }
+.intg .bounds {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.65em;
+  line-height: 1.1;
+  margin-left: 1px;
+  min-height: 2.2em;
+}
+.rad { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.rad > .rad-body { border-top: 1.3px solid currentColor; padding: 0 3px 0 2px; margin-left: -1px; line-height: 1.2; }
+
+/* Segmented Controls & Filters */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.seg-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--primary); }
+.seg-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* Difficulty Tags */
+.diff-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.diff-1 { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+.diff-2 { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+.diff-3 { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+.diff-4 { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+
+/* Question Arena Card */
+.q-arena {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.q-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.type-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+.q-prompt {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Options */
+.opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.opt-btn {
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  transition: all 0.15s;
+}
+.opt-btn > span:last-child { min-width: 0; word-break: break-word; }
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.opt-btn.correct { background: var(--success-soft); border-color: var(--success); }
+.opt-btn.correct .opt-letter { background: var(--success); border-color: var(--success); color: #fff; }
+.opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+.opt-btn.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+/* 3-Level Progressive Hints */
+.hints-zone {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hint-card {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  font-size: 14.5px;
+  animation: fadeIn 0.2s;
+}
+.hint-card strong { color: var(--warn); }
+
+/* Solution Steps Panel */
+.solution-panel {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  animation: fadeIn 0.22s;
+}
+.sol-verdict {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sol-verdict.ok { color: var(--success); }
+.sol-verdict.no { color: var(--danger); }
+.step-row { margin-bottom: 9px; line-height: 1.85; }
+.step-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.mindset-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  font-size: 14.5px;
+}
+.mindset-box strong { color: var(--purple); }
+
+/* Variation Studio */
+.var-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; }
+.var-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.var-item {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.var-item:hover { border-color: var(--primary); }
+.var-item.active { background: var(--primary-soft); border-color: var(--primary); }
+.var-item-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.var-item-title { font-weight: 700; font-size: 14.5px; }
+
+.stage-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.stage-btn {
+  padding: 10px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.15s;
+}
+.stage-btn small { display: block; font-weight: 500; font-size: 11.5px; margin-top: 2px; }
+.stage-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.stage-btn.done:not(.active) { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+
+.delta-banner {
+  padding: 11px 15px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.delta-banner strong { color: var(--accent); }
+
+/* Lessons & Interactive SVG Labs */
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.callout {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+}
+.callout.intuition { background: var(--primary-soft); border-color: var(--primary-border); }
+.callout.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+.callout.tip { background: var(--accent-soft); border-color: var(--accent-border); }
+.callout-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+.lab-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.lab-title { font-weight: 700; font-size: 15px; }
+.svg-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.svg-wrap svg { width: 100%; height: auto; display: block; min-width: 0; }
+.slider-label input[type="range"] { height: 26px; accent-color: var(--primary); cursor: pointer; }
+.readout-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.readout { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.readout .k { color: var(--muted); font-size: 12px; display: block; }
+.readout .v { font-family: var(--font-mono); font-size: 15px; font-weight: 700; }
+
+.formula-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+.formula-table th, .formula-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
+.formula-table th { background: var(--surface-soft); color: var(--muted); font-size: 13px; }
+
+/* Radar & Wrongbook */
+.radar-wrap { display: flex; flex-direction: column; align-items: center; }
+.wrong-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--danger);
+  border-radius: 13px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+/* Formula Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 900;
+  display: none;
+}
+.drawer-backdrop.open { display: block; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(460px, 92vw);
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  z-index: 950;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.drawer-head h3 { margin: 0; font-size: 16px; }
+.drawer-tabs {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.drawer-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: var(--surface);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s;
+  z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Mobile Bottom Tab Bar */
+.mobile-tabbar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 850;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+.mtab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mtab .micon { font-size: 19px; line-height: 1.1; }
+.mtab.active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.mbadge {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 22px);
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 999px;
+  line-height: 16px;
+}
+
+@media (max-width: 960px) {
+  .var-layout { grid-template-columns: 1fr; gap: 14px; }
+  .var-list {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .var-list::-webkit-scrollbar { display: none; }
+  .var-item {
+    min-width: 215px;
+    max-width: 240px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 10px 12px;
+  }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .topbar { padding: 9px 14px; }
+  .main-nav { display: none !important; }
+  .mobile-tabbar { display: grid; }
+  .brand-sub { display: none; }
+  .brand-logo { width: 32px; height: 32px; font-size: 18px; }
+  .brand-name { font-size: 15px; }
+  .action-btn { padding: 6px 10px; font-size: 12.5px; }
+
+  .app-shell { padding: 14px 12px calc(86px + env(safe-area-inset-bottom)); }
+  .hero-banner { padding: 20px 18px; border-radius: 16px; margin-bottom: 14px; }
+  .hero-banner h1 { font-size: 21px; }
+  .hero-banner p { font-size: 14px; margin-bottom: 14px; }
+  .card { padding: 16px 15px; border-radius: 14px; margin-bottom: 14px; }
+  .q-arena { padding: 16px 15px; border-radius: 15px; }
+  .q-prompt { font-size: 16.5px; margin-bottom: 14px; }
+
+  .grid-3, .grid-2, .opt-grid { grid-template-columns: 1fr; gap: 10px; }
+  .readout-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .readout { padding: 6px 8px; }
+  .readout .k { font-size: 11px; }
+  .readout .v { font-size: 13px; }
+  .stage-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .stage-btn { padding: 8px 6px; font-size: 12.5px; }
+
+  /* Horizontal swipe filter strips — never stack into tall pill walls */
+  .lesson-nav,
+  .filter-bar .filter-group,
+  .card .filter-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .lesson-nav::-webkit-scrollbar,
+  .filter-bar .filter-group::-webkit-scrollbar,
+  .card .filter-group::-webkit-scrollbar { display: none; }
+  .lesson-nav .seg-btn,
+  .filter-bar .seg-btn,
+  .card .filter-group .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
+  .filter-bar { padding: 11px 12px; gap: 8px; }
+  .filter-label { flex-shrink: 0; }
+  #start-exam-10 { width: 100%; justify-content: center; }
+
+  .lab-box { padding: 12px; }
+  .lab-head { flex-direction: column; align-items: stretch; gap: 8px; }
+  .slider-label { width: 100%; justify-content: space-between; }
+  .slider-label input[type="range"] { flex: 1; min-width: 120px; }
+
+  .opt-btn { padding: 12px 13px; font-size: 15px; }
+  .btn { min-height: 40px; padding: 7px 12px; }
+
+  /* Toast sits above bottom tabbar on mobile */
+  .toast { bottom: calc(74px + env(safe-area-inset-bottom)); max-width: 90vw; text-align: center; }
+
+  /* Formula Drawer becomes native Bottom Sheet on phone */
+  .drawer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 78vh;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+  }
+  .drawer.open { transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .stat-card { padding: 12px 13px; }
+  .stat-value { font-size: 22px; }
+  .readout-row { grid-template-columns: 1fr; }
+  .formula-table { font-size: 13px; }
+  .formula-table th, .formula-table td { padding: 7px 8px; }
+}
+
+</style>
+</head>
+<body>
+  <div id="top-progress"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" data-go="home">
+        <span class="brand-logo">∫</span>
+        <div>
+          <div class="brand-name">高数通关实验室</div>
+          <div class="brand-sub">大一上半学期 · 零基础刷题与思维训练</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav">
+      <button class="nav-tab active" data-view="home">🏠 学习总览</button>
+      <button class="nav-tab" data-view="lessons">📖 图解精讲</button>
+      <button class="nav-tab" data-view="variations">🧠 一题多变</button>
+      <button class="nav-tab" data-view="practice">♾️ 无限题库</button>
+      <button class="nav-tab" data-view="wrongbook">
+        📊 错题与雷达图
+        <span class="badge-count" id="nav-wrong-badge" style="display:none">0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="action-btn" id="formula-btn">📐 公式速查</button>
+      <button class="action-btn" id="theme-btn">🌙 深色</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="app-shell">
+    <!-- VIEW 1: HOME DASHBOARD -->
+    <section class="view active" id="view-home"></section>
+
+    <!-- VIEW 2: VISUAL LESSONS -->
+    <section class="view" id="view-lessons"></section>
+
+    <!-- VIEW 3: ONE PROBLEM MANY VARIATIONS -->
+    <section class="view" id="view-variations"></section>
+
+    <!-- VIEW 4: INFINITE QUESTION BANK -->
+    <section class="view" id="view-practice"></section>
+
+    <!-- VIEW 5: WRONGBOOK & RADAR ANALYTICS -->
+    <section class="view" id="view-wrongbook"></section>
+  </main>
+
+  <!-- Formula Cheat Sheet Drawer -->
+  <div class="drawer-backdrop" id="formula-backdrop"></div>
+  <aside class="drawer" id="formula-drawer" aria-label="公式速查抽屉">
+    <div class="drawer-head">
+      <h3>📐 刷题随身公式急救卡</h3>
+      <button class="icon-btn" id="formula-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="drawer-tabs" id="formula-tabs">
+      <button class="seg-btn active" data-ftab="lim">极限/等价</button>
+      <button class="seg-btn" data-ftab="deriv">求导/微分</button>
+      <button class="seg-btn" data-ftab="int">积分/口诀</button>
+      <button class="seg-btn" data-ftab="ode">微分方程</button>
+      <button class="seg-btn" data-ftab="hs">高中急救</button>
+    </div>
+    <div class="drawer-body" id="formula-body"></div>
+  </aside>
+
+  <!-- Mobile Bottom Tab Bar (<= 820px) -->
+  <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="移动端底部导航">
+    <button class="mtab active" data-view="home"><span class="micon">🏠</span><span>总览</span></button>
+    <button class="mtab" data-view="lessons"><span class="micon">📖</span><span>精讲</span></button>
+    <button class="mtab" data-view="variations"><span class="micon">🧠</span><span>多变</span></button>
+    <button class="mtab" data-view="practice"><span class="micon">♾️</span><span>刷题</span></button>
+    <button class="mtab" data-view="wrongbook">
+      <span class="micon">📊</span><span>错题</span>
+      <span class="mbadge" id="mob-wrong-badge" style="display:none">0</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+window.GS = window.GS || {};
+
+const STORAGE_KEY = 'gaoshu_lab_v1';
+
+function defaultData() {
+  return {
+    total: 0,
+    correct: 0,
+    chapters: {
+      1: { total: 0, correct: 0 },
+      2: { total: 0, correct: 0 },
+      3: { total: 0, correct: 0 },
+      4: { total: 0, correct: 0 },
+      5: { total: 0, correct: 0 },
+      6: { total: 0, correct: 0 }
+    },
+    diffs: {
+      1: { total: 0, correct: 0 },
+      2: { total: 0, correct: 0 },
+      3: { total: 0, correct: 0 },
+      4: { total: 0, correct: 0 }
+    },
+    wrongBook: [],
+    masteredVariations: []
+  };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultData();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultData(), parsed);
+  } catch (e) {
+    return defaultData();
+  }
+}
+
+function saveData(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) { /* ignore storage quota errors */ }
+  if (GS.updateNavBadges) GS.updateNavBadges();
+}
+
+GS.Analytics = {
+  recordAttempt(chapter, diff, isCorrect) {
+    const d = loadData();
+    d.total += 1;
+    if (isCorrect) d.correct += 1;
+    if (d.chapters[chapter]) {
+      d.chapters[chapter].total += 1;
+      if (isCorrect) d.chapters[chapter].correct += 1;
+    }
+    if (d.diffs[diff]) {
+      d.diffs[diff].total += 1;
+      if (isCorrect) d.diffs[diff].correct += 1;
+    }
+    saveData(d);
+  },
+
+  addWrongQuestion(q) {
+    const d = loadData();
+    // Avoid duplicates by questionHtml
+    if (!d.wrongBook.some((item) => item.questionHtml === q.questionHtml)) {
+      d.wrongBook.unshift({
+        id: q.id || `w_${Date.now()}`,
+        chapter: q.chapter,
+        difficulty: q.difficulty,
+        typeTag: q.typeTag || '高数题',
+        questionHtml: q.questionHtml,
+        options: q.options,
+        answerIndex: q.answerIndex,
+        hints: q.hints || [],
+        steps: q.steps || [],
+        mindset: q.mindset || '',
+        addedAt: new Date().toLocaleDateString()
+      });
+      if (d.wrongBook.length > 150) d.wrongBook.pop();
+      saveData(d);
+    }
+  },
+
+  removeWrongQuestion(id) {
+    const d = loadData();
+    d.wrongBook = d.wrongBook.filter((x) => x.id !== id);
+    saveData(d);
+  },
+
+  getWrongQuestions() {
+    return loadData().wrongBook;
+  },
+
+  getMasteredVariations() {
+    return loadData().masteredVariations || [];
+  },
+
+  toggleMasteredVariation(key, forceTrue) {
+    const d = loadData();
+    const set = new Set(d.masteredVariations || []);
+    if (forceTrue) set.add(key);
+    else if (set.has(key)) set.delete(key);
+    else set.add(key);
+    d.masteredVariations = Array.from(set);
+    saveData(d);
+  },
+
+  getStats() {
+    const d = loadData();
+    const chStats = {};
+    let weakestCh = 2; // default focus on Chapter 2 (Differentials!) if no data yet
+    let lowestScore = 101;
+    let hasAttempt = false;
+
+    for (let i = 1; i <= 6; i++) {
+      const c = d.chapters[i] || { total: 0, correct: 0 };
+      const pct = c.total > 0 ? Math.round((c.correct / c.total) * 100) : 0;
+      chStats[i] = { total: c.total, correct: c.correct, pct };
+      if (c.total > 0) {
+        hasAttempt = true;
+        if (pct < lowestScore) { lowestScore = pct; weakestCh = i; }
+      }
+    }
+
+    return {
+      total: d.total,
+      correct: d.correct,
+      accuracy: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
+      chapters: chStats,
+      diffs: d.diffs,
+      wrongCount: d.wrongBook.length,
+      masteredCount: (d.masteredVariations || []).length,
+      weakestChapter: hasAttempt ? weakestCh : 2
+    };
+  },
+
+  exportJson() {
+    const raw = JSON.stringify(loadData(), null, 2);
+    const blob = new Blob([raw], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gaoshu_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  importJson(text) {
+    try {
+      const parsed = JSON.parse(text);
+      if (typeof parsed.total !== 'number' || !parsed.chapters) throw new Error('格式无效');
+      saveData(Object.assign(defaultData(), parsed));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  },
+
+  resetAll() {
+    saveData(defaultData());
+  },
+
+  /* ========= Draw 6-Axis Capability Radar SVG ========= */
+  buildRadarSvg(chStats) {
+    const W = 340, H = 300, cx = 170, cy = 152, R = 100;
+    const labels = ['1.极限', '2.导数微分', '3.导数应用', '4.不定积分', '5.定积分', '6.微分方程'];
+    const angleAt = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+
+    let rings = '';
+    [0.25, 0.5, 0.75, 1].forEach((r) => {
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = angleAt(i);
+        pts.push(`${(cx + R * r * Math.cos(a)).toFixed(1)},${(cy + R * r * Math.sin(a)).toFixed(1)}`);
+      }
+      rings += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="${r === 1 ? 'none' : '3 3'}"/>`;
+    });
+
+    let axes = '';
+    let dataPts = [];
+    let dots = '';
+    for (let i = 0; i < 6; i++) {
+      const a = angleAt(i);
+      const xEnd = cx + R * Math.cos(a), yEnd = cy + R * Math.sin(a);
+      axes += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+
+      const lx = cx + (R + 26) * Math.cos(a), ly = cy + (R + 20) * Math.sin(a);
+      const st = chStats[i + 1];
+      const val = st.total > 0 ? Math.max(0.12, st.pct / 100) : 0.08;
+      const dx = cx + R * val * Math.cos(a), dy = cy + R * val * Math.sin(a);
+      dataPts.push(`${dx.toFixed(1)},${dy.toFixed(1)}`);
+      dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.5" fill="var(--primary)" stroke="var(--surface)" stroke-width="1.5"/>`;
+
+      const anchor = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+      axes += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="var(--text)" font-size="12" font-weight="700">${labels[i]}</text>`;
+      axes += `<text x="${lx.toFixed(1)}" y="${(ly + 18).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted)" font-size="11">${st.total > 0 ? st.pct + '%' : '未刷'}</text>`;
+    }
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" style="max-width:360px;width:100%;height:auto;">
+        ${rings}
+        ${axes}
+        <polygon points="${dataPts.join(' ')}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.4"/>
+        ${dots}
+      </svg>
+    `;
+  },
+
+  /* ========= Render Wrongbook & Analytics View ========= */
+  wrongFilterCh: 0,
+  retryState: {},
+
+  renderWrongBookView(container) {
+    const stats = this.getStats();
+    const wrongs = this.getWrongQuestions();
+    const filtered = this.wrongFilterCh === 0 ? wrongs : wrongs.filter((w) => w.chapter === this.wrongFilterCh);
+    const weakCh = GS.CHAPTERS[stats.weakestChapter - 1];
+    const diffNames = ['', 'L1 零基础', 'L2 常规', 'L3 变型', 'L4 压轴'];
+
+    const chBars = GS.CHAPTERS.map((c) => {
+      const s = stats.chapters[c.id];
+      return `
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;">
+            <strong>第 ${c.id} 章 · ${c.short}</strong>
+            <span style="color:var(--muted);font-family:var(--font-mono)">${s.total > 0 ? `${s.correct}/${s.total} 对 (${s.pct}%)` : '暂未作答'}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${s.pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    const chFilterBtns = [
+      `<button class="seg-btn ${this.wrongFilterCh === 0 ? 'active' : ''}" data-wch="0">全部错题 (${wrongs.length})</button>`,
+      ...GS.CHAPTERS.map((c) => {
+        const cnt = wrongs.filter((w) => w.chapter === c.id).length;
+        return `<button class="seg-btn ${this.wrongFilterCh === c.id ? 'active' : ''}" data-wch="${c.id}">第${c.id}章 (${cnt})</button>`;
+      })
+    ].join('');
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const wrongListHtml = filtered.length === 0
+      ? `<div class="card-soft" style="text-align:center;padding:36px 20px;color:var(--muted);">
+           <div style="font-size:32px;margin-bottom:8px;">🎉</div>
+           <strong>${wrongs.length === 0 ? '错题本目前空空如也！' : '这一章没有待攻克的错题了！'}</strong>
+           <p style="margin:6px 0 14px;">去「无限题库」或「一题多变」刷题，答错或手动收藏的题会自动收在这里。</p>
+           <button class="btn btn-primary" id="wb-go-prac">♾️ 马上去刷题</button>
+         </div>`
+      : filtered.map((w) => {
+          const rs = this.retryState[w.id] || { picked: null, showSol: false };
+          const optsHtml = w.options.map((o, idx) => {
+            let cls = '';
+            if (rs.picked !== null) {
+              if (idx === w.answerIndex) cls = 'correct';
+              else if (idx === rs.picked) cls = 'wrong';
+            }
+            return `<button class="opt-btn ${cls}" style="padding:10px 12px;font-size:14.5px;" data-wid="${w.id}" data-wopt="${idx}" ${rs.picked !== null ? 'disabled' : ''}>
+              <span class="opt-letter">${letters[idx]}</span><span>${o}</span>
+            </button>`;
+          }).join('');
+
+          return `
+            <div class="wrong-item">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div class="q-tags">
+                  <span class="pill-tag">第 ${w.chapter} 章</span>
+                  <span class="diff-tag diff-${w.difficulty || 2}">${diffNames[w.difficulty || 2]}</span>
+                  <span class="type-tag">${w.typeTag}</span>
+                  <span style="font-size:12px;color:var(--muted)">收录于 ${w.addedAt || '今天'}</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn" style="padding:4px 10px;font-size:12.5px;" data-wtoggle="${w.id}">${rs.showSol ? '隐藏步骤' : '👁️ 看步骤'}</button>
+                  <button class="btn btn-accent" style="padding:4px 10px;font-size:12.5px;" data-wdel="${w.id}">✅ 已攻克移除</button>
+                </div>
+              </div>
+              <div style="font-size:16.5px;font-weight:600;margin-bottom:12px;">${w.questionHtml}</div>
+              <div class="opt-grid" style="margin-bottom:10px;">${optsHtml}</div>
+              ${(rs.showSol || rs.picked !== null) ? `
+                <div class="solution-panel" style="margin-top:10px;">
+                  ${rs.picked !== null ? `<div class="sol-verdict ${rs.picked === w.answerIndex ? 'ok' : 'no'}">${rs.picked === w.answerIndex ? '✅ 重做答对！可以点右上角「已攻克移除」啦！' : '❌ 还是卡了一下，再细看一遍步骤：'}</div>` : ''}
+                  ${w.steps.map((s, i) => `<div class="step-row"><span class="step-badge">第 ${i + 1} 步</span>${s}</div>`).join('')}
+                  ${w.mindset ? `<div class="mindset-box"><strong>🧠 思维复盘：</strong>${w.mindset}</div>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+    container.innerHTML = `
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card radar-wrap" style="margin-bottom:0;">
+          <h3 style="margin:0 0 8px;width:100%;">🎯 大一上 6 章能力诊断雷达图</h3>
+          ${this.buildRadarSvg(stats.chapters)}
+          <div class="callout intuition" style="width:100%;margin:10px 0 0;">
+            <div class="callout-title">🩺 智能补弱建议</div>
+            当前最建议优先强化的章节是：<strong>${weakCh.title}</strong>。
+            <div style="margin-top:8px;">
+              <button class="btn btn-primary" id="wb-drill-weak">🎯 一键定向特训第 ${weakCh.id} 章（L1~L2 补基础）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <h3 style="margin:0 0 14px;">📈 分章掌握度与难度统计</h3>
+            ${chBars}
+          </div>
+          <div style="padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;color:var(--muted)">数据自动保存在本机浏览器</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" id="wb-export">💾 导出备份</button>
+              <label class="btn" style="cursor:pointer;">📂 导入恢复<input type="file" id="wb-import" accept=".json" style="display:none"/></label>
+              <button class="btn btn-danger" id="wb-reset">🗑️ 清空记录</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;">📕 我的错题本（支持原地重做检验）</h3>
+          <div class="filter-group">${chFilterBtns}</div>
+        </div>
+        ${wrongListHtml}
+      </div>
+    `;
+
+    // Bind events
+    container.querySelector('#wb-drill-weak').addEventListener('click', () => {
+      GS.navigate('practice', { chapter: weakCh.id, diff: 1 });
+    });
+    const goPrac = container.querySelector('#wb-go-prac');
+    if (goPrac) goPrac.addEventListener('click', () => GS.navigate('practice'));
+
+    container.querySelectorAll('[data-wch]').forEach((b) => {
+      b.addEventListener('click', () => {
+        this.wrongFilterCh = parseInt(b.dataset.wch, 10);
+        this.renderWrongBookView(container);
+      });
+    });
+
+    container.querySelectorAll('[data-wopt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const wid = b.dataset.wid, oIdx = parseInt(b.dataset.wopt, 10);
+        this.retryState[wid] = { picked: oIdx, showSol: true };
+        const w = wrongs.find((x) => x.id === wid);
+        if (w) this.recordAttempt(w.chapter, w.difficulty || 2, oIdx === w.answerIndex);
+        this.renderWrongBookView(container);
+      });
+    });
+
+    container.querySelectorAll('[data-wtoggle]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const wid = b.dataset.wtoggle;
+        const cur = this.retryState[wid] || { picked: null, showSol: false };
+        this.retryState[wid] = { ...cur, showSol: !cur.showSol };
+        this.renderWrongBookView(container);
+      });
+    });
+
+    container.querySelectorAll('[data-wdel]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const wid = b.dataset.wdel;
+        this.removeWrongQuestion(wid);
+        delete this.retryState[wid];
+        GS.showToast('🎉 已移出错题本，又攻克一道硬骨头！');
+        this.renderWrongBookView(container);
+      });
+    });
+
+    container.querySelector('#wb-export').addEventListener('click', () => {
+      this.exportJson();
+      GS.showToast('学习记录与错题本已导出 JSON！');
+    });
+
+    container.querySelector('#wb-import').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (this.importJson(reader.result)) {
+          GS.showToast('✅ 备份导入成功！');
+          this.renderWrongBookView(container);
+        } else {
+          GS.showToast('❌ 文件格式不对，导入失败');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    container.querySelector('#wb-reset').addEventListener('click', () => {
+      if (confirm('确定清空所有刷题记录和错题本吗？清空前建议先点「导出备份」。')) {
+        this.resetAll();
+        this.retryState = {};
+        GS.showToast('已重置学习记录');
+        this.renderWrongBookView(container);
+      }
+    });
+  }
+};
+
+
+window.GS = window.GS || {};
+
+GS.CHAPTERS = [
+  { id: 1, short: '极限', title: '第 1 章 · 函数与极限', desc: '无限逼近、两个重要极限、等价无穷小替换与连续性' },
+  { id: 2, short: '导数微分', title: '第 2 章 · 导数与微分', desc: '瞬时变化率、以直代曲 dy=f\'(x)dx、链式/隐函数求导与近似计算' },
+  { id: 3, short: '导数应用', title: '第 3 章 · 中值定理与导数应用', desc: '拉格朗日中值定理、洛必达法则、单调极值凹凸拐点与泰勒展开' },
+  { id: 4, short: '不定积分', title: '第 4 章 · 不定积分', desc: '求导倒放、+C、凑微分法、三角换元与分部积分（反对幂指三）' },
+  { id: 5, short: '定积分', title: '第 5 章 · 定积分及其应用', desc: '黎曼和逼近、牛顿-莱布尼茨公式、偶倍奇零、变上限求导、面积与体积' },
+  { id: 6, short: '微分方程', title: '第 6 章 · 常微分方程', desc: '通解与特解、可分离变量、一阶线性方程、二阶常系数齐次特征方程' }
+];
+
+GS.svgEl = function (tag, attrs, text) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+
+/* ========= Formula Drawer Data ========= */
+GS.FORMULA_TABS = {
+  lim: `
+    <h4>两个重要极限</h4>
+    <div class="math-block"><span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num">sin <span class="m">x</span></span><span class="den"><span class="m">x</span></span></span> = 1 &nbsp;&nbsp;|&nbsp;&nbsp; <span class="lim"><span class="op">lim</span><span class="sub">x→∞</span></span>(1 + <span class="frac"><span class="num">1</span><span class="den"><span class="m">x</span></span></span>)<sup><span class="m">x</span></sup> = <span class="m">e</span></div>
+    <h4>等价无穷小（<span class="m">x → 0</span>，仅限乘除法）</h4>
+    <table class="formula-table">
+      <tr><td>sin <span class="m">x</span>, tan <span class="m">x</span>, arcsin <span class="m">x</span>, arctan <span class="m">x</span></td><td><strong>~ <span class="m">x</span></strong></td></tr>
+      <tr><td><span class="m">e<sup>x</sup></span> − 1 ， ln(1 + <span class="m">x</span>)</td><td><strong>~ <span class="m">x</span></strong></td></tr>
+      <tr><td>1 − cos <span class="m">x</span></td><td><strong>~ ½ <span class="m">x</span><sup>2</sup></strong></td></tr>
+      <tr><td>(1 + <span class="m">x</span>)<sup><span class="m">α</span></sup> − 1</td><td><strong>~ <span class="m">αx</span></strong></td></tr>
+      <tr><td><span class="m">a<sup>x</sup></span> − 1</td><td><strong>~ <span class="m">x</span> ln <span class="m">a</span></strong></td></tr>
+    </table>
+    <div class="callout warn"><div class="callout-title">⚡ 1<sup>∞</sup> 速算公式</div>若底数 → 1、指数 → ∞，直接算 <strong><span class="m">e</span><sup>lim[(底数−1)×指数]</sup></strong>！</div>
+  `,
+  deriv: `
+    <h4>必背求导公式（微分 = 导数 × <span class="m">dx</span>）</h4>
+    <table class="formula-table">
+      <tr><td>(<span class="m">x<sup>α</sup></span>)' = <span class="m">αx<sup>α−1</sup></span></td><td>(<span class="rad">√<span class="rad-body"><span class="m">x</span></span></span>)' = <span class="frac"><span class="num">1</span><span class="den">2<span class="rad">√<span class="rad-body"><span class="m">x</span></span></span></span></span></td></tr>
+      <tr><td>(<span class="m">e<sup>x</sup></span>)' = <span class="m">e<sup>x</sup></span></td><td>(<span class="m">a<sup>x</sup></span>)' = <span class="m">a<sup>x</sup></span> ln <span class="m">a</span></td></tr>
+      <tr><td>(ln <span class="m">x</span>)' = 1/<span class="m">x</span></td><td>(sin <span class="m">x</span>)' = cos <span class="m">x</span></td></tr>
+      <tr><td>(cos <span class="m">x</span>)' = −sin <span class="m">x</span></td><td>(tan <span class="m">x</span>)' = sec<sup>2</sup><span class="m">x</span></td></tr>
+      <tr><td>(arcsin <span class="m">x</span>)' = <span class="frac"><span class="num">1</span><span class="den"><span class="rad">√<span class="rad-body">1−<span class="m">x</span><sup>2</sup></span></span></span></span></td><td>(arctan <span class="m">x</span>)' = <span class="frac"><span class="num">1</span><span class="den">1+<span class="m">x</span><sup>2</sup></span></span></td></tr>
+    </table>
+    <h4>微分核心公式</h4>
+    <div class="math-block"><span class="m">dy = f'(x) dx</span> &nbsp;|&nbsp; <span class="m">f(x₀+Δx) ≈ f(x₀) + f'(x₀)Δx</span></div>
+    <p style="font-size:13.5px;color:var(--muted)">• 乘法：(<span class="m">uv</span>)' = <span class="m">u'v + uv'</span><br/>• 除法：(<span class="m">u/v</span>)' = (<span class="m">u'v − uv'</span>)/<span class="m">v</span><sup>2</sup><br/>• 隐函数：两边对 <span class="m">x</span> 求导，凡是对 <span class="m">y</span> 求导必乘 <span class="m">y'</span>！</p>
+  `,
+  int: `
+    <h4>基本积分公式（千万别忘 +C）</h4>
+    <table class="formula-table">
+      <tr><td>∫ <span class="m">x<sup>α</sup>dx</span> = <span class="frac"><span class="num"><span class="m">x<sup>α+1</sup></span></span><span class="den"><span class="m">α</span>+1</span></span> + C</td><td>∫ <span class="frac"><span class="num">1</span><span class="den"><span class="m">x</span></span></span><span class="m">dx</span> = ln|<span class="m">x</span>| + C</td></tr>
+      <tr><td>∫ <span class="m">e<sup>x</sup>dx</span> = <span class="m">e<sup>x</sup></span> + C</td><td>∫ cos <span class="m">x dx</span> = sin <span class="m">x</span> + C</td></tr>
+      <tr><td>∫ sin <span class="m">x dx</span> = −cos <span class="m">x</span> + C</td><td>∫ sec<sup>2</sup><span class="m">x dx</span> = tan <span class="m">x</span> + C</td></tr>
+      <tr><td>∫ <span class="frac"><span class="num">1</span><span class="den">1+<span class="m">x</span><sup>2</sup></span></span><span class="m">dx</span> = arctan <span class="m">x</span> + C</td><td>∫ <span class="frac"><span class="num">1</span><span class="den"><span class="rad">√<span class="rad-body">1−<span class="m">x</span><sup>2</sup></span></span></span></span><span class="m">dx</span> = arcsin <span class="m">x</span> + C</td></tr>
+    </table>
+    <div class="callout tip"><div class="callout-title">🔑 分部积分口诀：反对幂指三</div>∫ <span class="m">u dv = uv</span> − ∫ <span class="m">v du</span>，排在后面的先凑进 <span class="m">d</span> 里！</div>
+    <p style="font-size:13.5px;color:var(--muted)">• 偶倍奇零：对称区间 [−a, a] 奇函数=0，偶函数=2倍 [0, a]<br/>• 变上限求导：[∫<sub>a</sub><sup>g(x)</sup> f(t)dt]' = f(g(x))·g'(x)<br/>• 旋转体体积：V = π∫<sub>a</sub><sup>b</sup> [f(x)]² dx</p>
+  `,
+  ode: `
+    <h4>1. 可分离变量</h4>
+    <p>y 放左边，x 放右边，两边同时加 ∫ 号积分！</p>
+    <h4>2. 一阶线性 <span class="m">y' + P(x)y = Q(x)</span></h4>
+    <div class="math-block"><span class="m">y = e</span><sup>−∫<span class="m">Pdx</span></sup> (∫ <span class="m">Q·e</span><sup>∫<span class="m">Pdx</span></sup><span class="m">dx + C</span>)</div>
+    <h4>3. 二阶常系数齐次 <span class="m">y'' + py' + qy = 0</span></h4>
+    <p>写特征方程 <strong><span class="m">r² + pr + q = 0</span></strong>：</p>
+    <table class="formula-table">
+      <tr><td>两不等实根 <span class="m">r₁, r₂</span></td><td><span class="m">y = C₁e<sup>r₁x</sup> + C₂e<sup>r₂x</sup></span></td></tr>
+      <tr><td>二重实根 <span class="m">r</span></td><td><span class="m">y = (C₁ + C₂x)e<sup>rx</sup></span></td></tr>
+      <tr><td>共轭复根 <span class="m">α ± βi</span></td><td><span class="m">y = e<sup>αx</sup>(C₁</span>cos <span class="m">βx + C₂</span>sin <span class="m">βx)</span></td></tr>
+    </table>
+  `,
+  hs: `
+    <h4>⚡ 高数最常用高中急救公式</h4>
+    <table class="formula-table">
+      <tr><td>平方差 / 立方差</td><td><span class="m">a²−b²=(a−b)(a+b)</span><br/><span class="m">a³−b³=(a−b)(a²+ab+b²)</span></td></tr>
+      <tr><td>对数运算法则</td><td>ln(<span class="m">ab</span>) = ln <span class="m">a</span> + ln <span class="m">b</span><br/>ln(<span class="m">a/b</span>) = ln <span class="m">a</span> − ln <span class="m">b</span><br/>ln(<span class="m">a<sup>k</sup></span>) = <span class="m">k</span> ln <span class="m">a</span>；ln 1 = 0；ln <span class="m">e</span> = 1</td></tr>
+      <tr><td>指数与根号互化</td><td><span class="rad">√<span class="rad-body"><span class="m">x</span></span></span> = <span class="m">x</span><sup>1/2</sup>；1/<span class="m">x<sup>n</sup></span> = <span class="m">x<sup>−n</sup></span>；<span class="m">e</span><sup>0</sup> = 1</td></tr>
+      <tr><td>三角核心恒等式</td><td>sin<sup>2</sup><span class="m">x</span> + cos<sup>2</sup><span class="m">x</span> = 1<br/>sin 2<span class="m">x</span> = 2 sin <span class="m">x</span> cos <span class="m">x</span><br/>1 − cos <span class="m">x</span> = 2 sin<sup>2</sup>(<span class="m">x</span>/2)<br/>1 + tan<sup>2</sup><span class="m">x</span> = sec<sup>2</sup><span class="m">x</span></td></tr>
+      <tr><td>特殊角三角值</td><td>sin 0=0, sin(π/2)=1, sin π=0<br/>cos 0=1, cos(π/2)=0, cos π=−1</td></tr>
+    </table>
+  `
+};
+
+/* ========= Chapter Lesson HTML + Lab Initializers ========= */
+GS.currentLessonCh = 1;
+
+GS.renderLessonsView = function (container, chapterId) {
+  if (chapterId) GS.currentLessonCh = chapterId;
+  const ch = GS.currentLessonCh;
+
+  const tabsHtml = GS.CHAPTERS.map(
+    (c) => `<button class="seg-btn ${c.id === ch ? 'active' : ''}" data-lch="${c.id}">第${c.id}章 ${c.short}</button>`
+  ).join('');
+
+  container.innerHTML = `
+    <div class="lesson-nav">${tabsHtml}</div>
+    <div class="card" id="lesson-body"></div>
+  `;
+
+  container.querySelectorAll('[data-lch]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      GS.renderLessonsView(container, parseInt(btn.dataset.lch, 10));
+    });
+  });
+
+  const body = container.querySelector('#lesson-body');
+  const chMeta = GS.CHAPTERS.find((c) => c.id === ch);
+
+  const footerCta = `
+    <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+      <span style="color:var(--muted);font-size:14px;">看懂直觉了吗？趁热打铁去刷本章变型题，彻底打开思维！</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-purple" id="go-ch-var">🧠 练第 ${ch} 章「一题多变」</button>
+        <button class="btn btn-primary" id="go-ch-prac">♾️ 刷第 ${ch} 章「无限题库」</button>
+      </div>
+    </div>
+  `;
+
+  if (ch === 1) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">微积分的发动机：先听懂“无限逼近”</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="callout intuition">
+        <div class="callout-title">💡 大白话理解：什么是极限？</div>
+        <span class="lim"><span class="op">lim</span><span class="sub">x→x₀</span></span><span class="m">f(x) = A</span> 意思是：当 <span class="m">x</span> 无限靠近 <span class="m">x₀</span>（但不等于 <span class="m">x₀</span>）时，<span class="m">f(x)</span> 无限靠近 <span class="m">A</span>。<br/>
+        <strong>最关键直觉</strong>：极限只看“两边邻居指向哪”，不管 <span class="m">x₀</span> 那个点本身有没有空心洞！
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 1：拖动 <span class="m">x → 0</span>，观察 <span class="m">sin(x)/x</span> 的空心洞与极限值 1</div>
+          <label class="slider-label">x = <input id="l1-slider" type="range" min="-3" max="3" step="0.02" value="1.5" /><span id="l1-xv" style="font-family:var(--font-mono);min-width:44px">1.50</span></label>
+        </div>
+        <div class="svg-wrap"><svg id="l1-svg" viewBox="0 0 640 215"></svg></div>
+        <div class="readout-row">
+          <div class="readout"><span class="k">自变量 x</span><span class="v" id="l1-rx">1.5000</span></div>
+          <div class="readout"><span class="k">sin(x) / x</span><span class="v" id="l1-rs">-</span></div>
+          <div class="readout"><span class="k">函数值 f(x)</span><span class="v" id="l1-rv" style="color:var(--primary)">0.6650</span></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card-soft">
+          <strong>🔥 解极限四大常用武器</strong>
+          <ol style="margin:6px 0 0;padding-left:18px;font-size:14.5px;">
+            <li><strong>∞/∞ 抓大头</strong>：分子分母同除以最高次幂，同次直接比系数！</li>
+            <li><strong>0/0 消零因子</strong>：多项式因式分解，把上下共有的 (<span class="m">x−a</span>) 约掉！</li>
+            <li><strong>0/0 等价无穷小</strong>：乘除法里把 sin x, eˣ−1, ln(1+x) 直接换成 x！</li>
+            <li><strong>1<sup>∞</sup> 第二重要极限</strong>：直接套 <span class="m">e</span><sup>lim[(底数−1)×指数]</sup>！</li>
+          </ol>
+        </div>
+        <div class="card-soft">
+          <strong>⚠️ 初学者最常踩的坑</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px;">
+            <li><strong>加减法里乱换等价无穷小</strong>（如 <span class="m">x − sin x</span> 不能换成 <span class="m">x − x = 0</span>！）</li>
+            <li>忘记检查极限趋向点：sin <span class="m">x</span> ~ <span class="m">x</span> 只在 <span class="m">x → 0</span> 时成立，<span class="m">x → ∞</span> 时无效！</li>
+            <li>连续 = 左极限 = 右极限 = 该点函数值（画笔不用抬起来）。</li>
+          </ul>
+        </div>
+      </div>
+      ${footerCta}
+    `;
+    GS._bindLab1();
+  } else if (ch === 2) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">导数是「速度」，微分是「切线走的距离」</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="callout intuition">
+        <div class="callout-title">💡 30 秒打通导数与微分</div>
+        • <strong>导数 <span class="m">f'(x)</span></strong> = 瞬时速度 = 切线斜率。<br/>
+        • <strong>微分 <span class="m">dy = f'(x)dx</span></strong> = 按当前切线速度走一小步 <span class="m">dx</span> 时，纵坐标的变化量。<br/>
+        • <strong>铁板膨胀类比</strong>：正方形边长从 <span class="m">x</span> 涨到 <span class="m">x+Δx</span>，面积真实增量 <span class="m">ΔS = 2xΔx + (Δx)²</span>。占大头的 <span class="m">2xΔx</span> 就是<strong>微分 <span class="m">dS</span></strong>，小零头 <span class="m">(Δx)²</span> 就是高阶无穷小 <strong><span class="m">o(Δx)</span></strong>！
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 2：拖动 <span class="m">Δx</span>，亲眼看割线变切线 & <span class="m">dy</span> 与 <span class="m">Δy</span> 的差距缩小</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="filter-group" id="l2-btns">
+              <button class="seg-btn active" data-fn="quad">y=x²</button>
+              <button class="seg-btn" data-fn="exp">y=eˣ</button>
+              <button class="seg-btn" data-fn="sqrt">y=√x</button>
+            </div>
+            <label class="slider-label">Δx=<input id="l2-slider" type="range" min="0.05" max="1.05" step="0.01" value="0.75" /><span id="l2-dxv" style="font-family:var(--font-mono);min-width:36px">0.75</span></label>
+          </div>
+        </div>
+        <div class="svg-wrap"><svg id="l2-svg" viewBox="0 0 640 235"></svg></div>
+        <div class="readout-row">
+          <div class="readout"><span class="k">真实增量 Δy（曲线）</span><span class="v" id="l2-real">0</span></div>
+          <div class="readout"><span class="k">微分 dy=f'(x₀)Δx（切线）</span><span class="v" id="l2-dy" style="color:var(--accent)">0</span></div>
+          <div class="readout"><span class="k">误差 o(Δx)</span><span class="v" id="l2-err" style="color:var(--danger)">0</span></div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card-soft"><strong>剥洋葱（链式法则）</strong>复合函数从最外层一路求导乘到最里层，一层别漏！</div>
+        <div class="card-soft"><strong>隐函数求导铁律</strong>两边同时对 <span class="m">x</span> 求导，凡是碰到 <span class="m">y</span> 求导，后面必须乘一个 <span class="m">y'</span>！</div>
+        <div class="card-soft"><strong>微分近似估算</strong><span class="m">f(x₀+Δx) ≈ f(x₀) + f'(x₀)Δx</span>，找最好算的“好邻居” <span class="m">x₀</span>！</div>
+      </div>
+      ${footerCta}
+    `;
+    GS._bindLab2();
+  } else if (ch === 3) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">用导数“X 光”看穿任何函数的长相</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="grid-2">
+        <div class="callout intuition" style="margin:0"><div class="callout-title">🚗 拉格朗日中值定理</div>全程平均速度 = 某一瞬间的瞬时速度：<span class="m">f'(ξ) = [f(b)−f(a)] / (b−a)</span>。</div>
+        <div class="callout tip" style="margin:0"><div class="callout-title">🚀 洛必达法则</div>仅限 <strong>0/0 或 ∞/∞</strong>：分子分母<strong>各自求导</strong>！遇到 0·∞ 先把一项翻到分母！</div>
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 3A：拖动红点感受 <span class="m">f(x) = ⅓x³ − x</span> 的升降、极值与拐点</div>
+          <label class="slider-label">x=<input id="l3a-slider" type="range" min="-2" max="2" step="0.05" value="-0.6" /><span id="l3a-xv" style="font-family:var(--font-mono);min-width:44px">-0.60</span></label>
+        </div>
+        <div class="svg-wrap"><svg id="l3a-svg" viewBox="0 0 640 220"></svg></div>
+        <div class="readout-row">
+          <div class="readout"><span class="k">一阶导 f'(x)=x²−1（升降）</span><span class="v" id="l3a-d1">-</span></div>
+          <div class="readout"><span class="k">二阶导 f''(x)=2x（凹凸）</span><span class="v" id="l3a-d2">-</span></div>
+          <div class="readout"><span class="k">关键点</span><span class="v" style="font-size:13px">极大(-1) / 拐点(0) / 极小(1)</span></div>
+        </div>
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 3B：泰勒多项式一步步“变成” <span class="m">sin x</span></div>
+          <div class="filter-group" id="l3b-btns">
+            <button class="seg-btn active" data-n="1">1 阶</button>
+            <button class="seg-btn" data-n="3">3 阶</button>
+            <button class="seg-btn" data-n="5">5 阶</button>
+            <button class="seg-btn" data-n="7">7 阶</button>
+          </div>
+        </div>
+        <div class="svg-wrap"><svg id="l3b-svg" viewBox="0 0 640 200"></svg></div>
+        <div id="l3b-f" style="text-align:center;margin-top:8px;font-size:13.5px;color:var(--muted)"></div>
+      </div>
+      ${footerCta}
+    `;
+    GS._bindLab3();
+  } else if (ch === 4) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">不定积分：把求导「倒着放电影」</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="callout intuition">
+        <div class="callout-title">🎬 核心直觉 + 验算绝招</div>
+        已知速度 <span class="m">f(x)</span> 反推原函数 <span class="m">F(x) + C</span>。<strong>每次算完顺手求一次导</strong>，能变回被积函数就 100% 拿满分！
+      </div>
+      <div class="grid-3">
+        <div class="card-soft"><strong>第 1 招：凑微分（第一类换元）</strong>把外面藏着的导数打包进 <span class="m">d( )</span> 里；缺常数系数就在积分号外乘它的倒数补齐！</div>
+        <div class="card-soft"><strong>第 2 招：三角/根号换元</strong>见 <span class="rad">√<span class="rad-body">a²−x²</span></span> 令 <span class="m">x=a</span> sin <span class="m">t</span>，脱掉根号再积分！</div>
+        <div class="card-soft"><strong>第 3 招：分部积分「反对幂指三」</strong>∫ <span class="m">u dv = uv −</span> ∫ <span class="m">v du</span>，五字顺序里<strong>排后面的先凑进 d 里</strong>！</div>
+      </div>
+      <div class="callout warn">
+        <div class="callout-title">⚠️ 不定积分最痛的 3 个丢分点</div>
+        1. 忘记写 <strong>+ C</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 2. ∫(1/x)dx 漏写绝对值 <strong>ln|x|</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 3. 凑微分 <span class="m">d(ax+b)=a dx</span> 忘记在外面补 <strong>1/a</strong>！
+      </div>
+      ${footerCta}
+    `;
+  } else if (ch === 5) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">定积分：切碎求和，再用牛顿-莱布尼茨秒杀</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="callout intuition">
+        <div class="callout-title">🧩 从小长方形到牛顿-莱布尼茨公式</div>
+        把曲边图形切成 <span class="m">n</span> 个小矩形求和取极限就是定积分，计算靠 <span class="intg"><span class="sym">∫</span><span class="bounds"><span>b</span><span>a</span></span></span><span class="m">f(x)dx = F(b) − F(a)</span>。
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 4：拖动切割份数 <span class="m">n</span>，看矩形求和逼近真实面积</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="filter-group" id="l5-btns">
+              <button class="seg-btn active" data-fn="x2">y=x² [0,2]</button>
+              <button class="seg-btn" data-fn="sin">y=sin x [0,π]</button>
+            </div>
+            <label class="slider-label">n=<input id="l5-slider" type="range" min="3" max="60" step="1" value="8" /><span id="l5-nv" style="font-family:var(--font-mono);min-width:26px">8</span></label>
+          </div>
+        </div>
+        <div class="svg-wrap"><svg id="l5-svg" viewBox="0 0 640 220"></svg></div>
+        <div class="readout-row">
+          <div class="readout"><span class="k">矩形近似面积</span><span class="v" id="l5-app" style="color:var(--primary)">0</span></div>
+          <div class="readout"><span class="k">精确积分值</span><span class="v" id="l5-ex" style="color:var(--success)">0</span></div>
+          <div class="readout"><span class="k">误差</span><span class="v" id="l5-err" style="color:var(--warn)">0</span></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card-soft"><strong>对称区间「偶倍奇零」</strong>见到 [−a, a] 先判奇偶，奇函数直接变 0，省一半计算量！</div>
+        <div class="card-soft"><strong>换元必换限 & 变上限求导</strong>定积分换元后同步改上下限，不用换回 x；变上限求导若上限是 g(x)，别忘乘 g'(x)！</div>
+      </div>
+      ${footerCta}
+    `;
+    GS._bindLab5();
+  } else if (ch === 6) {
+    body.innerHTML = `
+      <span class="pill-tag">${chMeta.title}</span>
+      <h2 style="margin:8px 0 4px;">常微分方程：从“变化规律”锁定未知函数曲线</h2>
+      <p style="color:var(--muted)">${chMeta.desc}</p>
+      <div class="callout intuition">
+        <div class="callout-title">🌱 通解 vs 特解</div>
+        方程规定了平面上每个点的“风向（斜率）”。顺着风向能画出无数条曲线（带常数 C，叫<strong>通解</strong>）；给定一个起点坐标（初始条件），就钉死了唯一一条曲线（叫<strong>特解</strong>）。
+      </div>
+      <div class="lab-box">
+        <div class="lab-head">
+          <div class="lab-title">📊 交互实验 5：斜率场 <span class="m">y' = 0.6y</span>，拖动初始值锁定特解曲线</div>
+          <label class="slider-label">y(0)=C=<input id="l6-slider" type="range" min="-2" max="2.5" step="0.1" value="0.8" /><span id="l6-cv" style="font-family:var(--font-mono);min-width:38px">0.8</span></label>
+        </div>
+        <div class="svg-wrap"><svg id="l6-svg" viewBox="0 0 640 215"></svg></div>
+        <div id="l6-eq" style="text-align:center;margin-top:8px;font-size:13.5px;color:var(--primary);font-weight:700"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card-soft"><strong>1. 可分离变量</strong>y 放左，x 放右，两边同时积分！</div>
+        <div class="card-soft"><strong>2. 一阶线性</strong>套公式 <span class="m">y=e<sup>−∫Pdx</sup>(∫Qe<sup>∫Pdx</sup>dx+C)</span>！</div>
+        <div class="card-soft"><strong>3. 二阶常系数齐次</strong>解特征方程 <span class="m">r²+pr+q=0</span>，按两实根/重根/复根直接套通解！</div>
+      </div>
+      ${footerCta}
+    `;
+    GS._bindLab6();
+  }
+
+  body.querySelector('#go-ch-var').addEventListener('click', () => {
+    GS.navigate('variations', { chapter: ch });
+  });
+  body.querySelector('#go-ch-prac').addEventListener('click', () => {
+    GS.navigate('practice', { chapter: ch });
+  });
+};
+
+/* ========= Interactive SVG Labs ========= */
+GS._bindLab1 = function () {
+  const slider = document.getElementById('l1-slider');
+  const svg = document.getElementById('l1-svg');
+  function draw() {
+    const x = parseFloat(slider.value), isZero = Math.abs(x) < 0.005;
+    document.getElementById('l1-xv').textContent = isZero ? '0.00' : x.toFixed(2);
+    document.getElementById('l1-rx').textContent = isZero ? '0 (空心洞)' : x.toFixed(4);
+    const y = isZero ? 1 : Math.sin(x) / x;
+    document.getElementById('l1-rs').textContent = isZero ? '0 / 0' : `${Math.sin(x).toFixed(3)} / ${x.toFixed(3)}`;
+    document.getElementById('l1-rv').textContent = isZero ? '极限 → 1.0000' : y.toFixed(5);
+    const W = 640, H = 215, P = { l: 46, r: 24, t: 18, b: 28 };
+    const sx = (v) => P.l + ((v + 3.4) / 6.8) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - ((v + 0.35) / 1.6) * (H - P.t - P.b);
+    svg.innerHTML = '';
+    [0, 0.5, 1].forEach((yv) => {
+      svg.appendChild(GS.svgEl('line', { x1: P.l, y1: sy(yv), x2: W - P.r, y2: sy(yv), stroke: 'var(--border)', 'stroke-dasharray': yv === 0 ? 'none' : '4 4' }));
+      svg.appendChild(GS.svgEl('text', { x: P.l - 8, y: sy(yv) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 12 }, yv.toFixed(1)));
+    });
+    svg.appendChild(GS.svgEl('line', { x1: sx(0), y1: P.t, x2: sx(0), y2: H - P.b, stroke: 'var(--border)', 'stroke-width': 1.5 }));
+    let d = '';
+    for (let i = 0; i <= 160; i++) {
+      const xv = -3.4 + (i / 160) * 6.8;
+      const yv = Math.abs(xv) < 1e-4 ? 1 : Math.sin(xv) / xv;
+      d += (i === 0 ? 'M ' : ' L ') + sx(xv).toFixed(1) + ' ' + sy(yv).toFixed(1);
+    }
+    svg.appendChild(GS.svgEl('path', { d, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.8 }));
+    svg.appendChild(GS.svgEl('circle', { cx: sx(0), cy: sy(1), r: 5.5, fill: 'var(--surface)', stroke: 'var(--danger)', 'stroke-width': 2.2 }));
+    svg.appendChild(GS.svgEl('text', { x: sx(0) + 12, y: sy(1) - 6, fill: 'var(--danger)', 'font-size': 12, 'font-weight': 700 }, '空心洞 (0, 1)，极限 = 1'));
+    if (!isZero) {
+      svg.appendChild(GS.svgEl('line', { x1: sx(x), y1: sy(0), x2: sx(x), y2: sy(y), stroke: 'var(--accent)', 'stroke-dasharray': '3 3' }));
+      svg.appendChild(GS.svgEl('circle', { cx: sx(x), cy: sy(y), r: 5.5, fill: 'var(--accent)' }));
+    }
+  }
+  slider.addEventListener('input', draw);
+  draw();
+};
+
+GS._bindLab2 = function () {
+  const FNS = {
+    quad: { label: 'y=x²', x0: 1, f: (x) => x * x, df: (x) => 2 * x, xMin: 0.4, xMax: 2.3, yMin: 0, yMax: 4.8 },
+    exp:  { label: 'y=eˣ', x0: 0, f: (x) => Math.exp(x), df: (x) => Math.exp(x), xMin: -0.45, xMax: 1.4, yMin: 0.4, yMax: 3.5 },
+    sqrt: { label: 'y=√x', x0: 1, f: (x) => Math.sqrt(x), df: (x) => 0.5 / Math.sqrt(x), xMin: 0.3, xMax: 2.3, yMin: 0.5, yMax: 1.7 }
+  };
+  let key = 'quad';
+  const slider = document.getElementById('l2-slider');
+  const svg = document.getElementById('l2-svg');
+  document.querySelectorAll('#l2-btns .seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      key = b.dataset.fn;
+      document.querySelectorAll('#l2-btns .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+      draw();
+    });
+  });
+  function draw() {
+    const c = FNS[key], dx = parseFloat(slider.value);
+    document.getElementById('l2-dxv').textContent = dx.toFixed(2);
+    const x0 = c.x0, y0 = c.f(x0), k = c.df(x0), x1 = x0 + dx, y1 = c.f(x1), yT = y0 + k * dx;
+    const dY = y1 - y0, dy = k * dx, err = dY - dy;
+    document.getElementById('l2-real').textContent = dY.toFixed(4);
+    document.getElementById('l2-dy').textContent = dy.toFixed(4);
+    document.getElementById('l2-err').textContent = (err >= 0 ? '+' : '') + err.toFixed(4);
+    const W = 640, H = 235, P = { l: 46, r: 68, t: 18, b: 30 };
+    const sx = (v) => P.l + ((v - c.xMin) / (c.xMax - c.xMin)) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - ((v - c.yMin) / (c.yMax - c.yMin)) * (H - P.t - P.b);
+    svg.innerHTML = '';
+    for (let i = 0; i <= 4; i++) {
+      const yv = c.yMin + (i / 4) * (c.yMax - c.yMin);
+      svg.appendChild(GS.svgEl('line', { x1: P.l, y1: sy(yv), x2: W - P.r, y2: sy(yv), stroke: 'var(--border)', 'stroke-dasharray': i ? '3 3' : 'none' }));
+      svg.appendChild(GS.svgEl('text', { x: P.l - 8, y: sy(yv) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 12 }, yv.toFixed(1)));
+    }
+    svg.appendChild(GS.svgEl('line', { x1: P.l, y1: P.t, x2: P.l, y2: H - P.b, stroke: 'var(--border)', 'stroke-width': 1.5 }));
+    let d = '';
+    for (let i = 0; i <= 120; i++) {
+      const xv = c.xMin + (i / 120) * (c.xMax - c.xMin), yv = c.f(xv);
+      if (yv >= c.yMin - 0.5 && yv <= c.yMax + 0.5) d += (d ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + Math.max(P.t, Math.min(H - P.b, sy(yv))).toFixed(1);
+    }
+    svg.appendChild(GS.svgEl('path', { d, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.6 }));
+    const tx1 = Math.max(c.xMin, x0 - 0.4), tx2 = Math.min(c.xMax, x0 + 1.15);
+    svg.appendChild(GS.svgEl('line', { x1: sx(tx1), y1: sy(y0 + k * (tx1 - x0)), x2: sx(tx2), y2: sy(y0 + k * (tx2 - x0)), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+    svg.appendChild(GS.svgEl('line', { x1: sx(x0), y1: sy(y0), x2: sx(x1), y2: sy(y1), stroke: 'var(--warn)', 'stroke-width': 1.8 }));
+    const px0 = sx(x0), py0 = sy(y0), px1 = sx(x1), py1 = sy(y1), pyT = sy(yT);
+    svg.appendChild(GS.svgEl('polygon', { points: `${px0},${py0} ${px1},${py0} ${px1},${pyT}`, fill: 'var(--accent)', opacity: 0.14 }));
+    svg.appendChild(GS.svgEl('line', { x1: px1, y1: py0, x2: px1, y2: pyT, stroke: 'var(--accent)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    const errX = yT > y1 ? px1 + 7 : px1;
+    if (Math.abs(py1 - pyT) >= 1.5) svg.appendChild(GS.svgEl('line', { x1: errX, y1: pyT, x2: errX, y2: py1, stroke: 'var(--danger)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    if (Math.abs(py0 - pyT) >= 14) svg.appendChild(GS.svgEl('text', { x: errX + 10, y: (py0 + pyT) / 2 + 4, fill: 'var(--accent)', 'font-size': 12, 'font-weight': 700 }, 'dy'));
+    if (Math.abs(py1 - pyT) >= 14) svg.appendChild(GS.svgEl('text', { x: errX + 10, y: (py1 + pyT) / 2 + 4, fill: 'var(--danger)', 'font-size': 12, 'font-weight': 700 }, 'o(Δx)'));
+    svg.appendChild(GS.svgEl('circle', { cx: px0, cy: py0, r: 4.5, fill: 'var(--text)' }));
+    svg.appendChild(GS.svgEl('circle', { cx: px1, cy: pyT, r: 4, fill: 'var(--accent)' }));
+    svg.appendChild(GS.svgEl('circle', { cx: px1, cy: py1, r: 4.5, fill: 'var(--primary)' }));
+    svg.appendChild(GS.svgEl('text', { x: P.l + 10, y: P.t + 14, fill: 'var(--primary)', 'font-size': 12, 'font-weight': 700 }, `蓝：曲线 ${c.label}`));
+    svg.appendChild(GS.svgEl('text', { x: P.l + 10, y: P.t + 30, fill: 'var(--accent)', 'font-size': 12, 'font-weight': 700 }, `绿虚：切线（f'=${k.toFixed(2)}）`));
+    svg.appendChild(GS.svgEl('text', { x: P.l + 10, y: P.t + 46, fill: 'var(--warn)', 'font-size': 12, 'font-weight': 700 }, '黄：割线'));
+  }
+  slider.addEventListener('input', draw);
+  draw();
+};
+
+GS._bindLab3 = function () {
+  const s3a = document.getElementById('l3a-slider'), svg3a = document.getElementById('l3a-svg');
+  function drawA() {
+    const x = parseFloat(s3a.value);
+    document.getElementById('l3a-xv').textContent = x.toFixed(2);
+    const f = (v) => (v * v * v) / 3 - v, k = x * x - 1, c = 2 * x;
+    const d1El = document.getElementById('l3a-d1'), d2El = document.getElementById('l3a-d2');
+    d1El.textContent = `${k.toFixed(2)}（${Math.abs(k) < 0.03 ? '驻点' : k > 0 ? '上升 ↗' : '下降 ↘'}）`;
+    d1El.style.color = Math.abs(k) < 0.03 ? 'var(--warn)' : k > 0 ? 'var(--success)' : 'var(--danger)';
+    d2El.textContent = `${c.toFixed(2)}（${Math.abs(c) < 0.03 ? '拐点！' : c > 0 ? '凹 ∪' : '凸 ∩'}）`;
+    d2El.style.color = Math.abs(c) < 0.03 ? 'var(--purple)' : c > 0 ? 'var(--accent)' : 'var(--warn)';
+    const W = 640, H = 220, P = { l: 42, r: 24, t: 16, b: 26 };
+    const sx = (v) => P.l + ((v + 2.3) / 4.6) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - ((v + 1.6) / 3.2) * (H - P.t - P.b);
+    svg3a.innerHTML = '';
+    svg3a.appendChild(GS.svgEl('line', { x1: P.l, y1: sy(0), x2: W - P.r, y2: sy(0), stroke: 'var(--border)', 'stroke-width': 1.4 }));
+    svg3a.appendChild(GS.svgEl('line', { x1: sx(0), y1: P.t, x2: sx(0), y2: H - P.b, stroke: 'var(--border)', 'stroke-width': 1.4 }));
+    let d = '';
+    for (let i = 0; i <= 140; i++) {
+      const xv = -2.3 + (i / 140) * 4.6, yv = f(xv);
+      if (yv >= -1.6 && yv <= 1.6) d += (d ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + sy(yv).toFixed(1);
+    }
+    svg3a.appendChild(GS.svgEl('path', { d, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.8 }));
+    const px = sx(x), py = sy(f(x));
+    const ang = Math.atan(k * ((H - P.t - P.b) / 3.2) / ((W - P.l - P.r) / 4.6));
+    svg3a.appendChild(GS.svgEl('line', { x1: px - 56 * Math.cos(ang), y1: py + 56 * Math.sin(ang), x2: px + 56 * Math.cos(ang), y2: py - 56 * Math.sin(ang), stroke: 'var(--danger)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+    svg3a.appendChild(GS.svgEl('circle', { cx: px, cy: py, r: 6, fill: 'var(--danger)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+  }
+  s3a.addEventListener('input', drawA);
+  drawA();
+
+  let n = 1;
+  const svg3b = document.getElementById('l3b-svg'), f3b = document.getElementById('l3b-f');
+  const fact = (m) => { let r = 1; for (let i = 2; i <= m; i++) r *= i; return r; };
+  const tSin = (x, ord) => { let s = 0, sg = 1; for (let k = 1; k <= ord; k += 2) { s += sg * Math.pow(x, k) / fact(k); sg = -sg; } return s; };
+  document.querySelectorAll('#l3b-btns .seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      n = parseInt(b.dataset.n, 10);
+      document.querySelectorAll('#l3b-btns .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+      drawB();
+    });
+  });
+  function drawB() {
+    const txt = { 1: 'P₁(x) = x（切线）', 3: 'P₃(x) = x − x³/6', 5: 'P₅(x) = x − x³/6 + x⁵/120', 7: 'P₇(x) = x − x³/6 + x⁵/120 − x⁷/5040' };
+    f3b.textContent = txt[n];
+    const W = 640, H = 200, P = { l: 40, r: 24, t: 16, b: 24 };
+    const sx = (v) => P.l + ((v + 4.2) / 8.4) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - ((v + 1.7) / 3.4) * (H - P.t - P.b);
+    svg3b.innerHTML = '';
+    svg3b.appendChild(GS.svgEl('line', { x1: P.l, y1: sy(0), x2: W - P.r, y2: sy(0), stroke: 'var(--border)' }));
+    svg3b.appendChild(GS.svgEl('line', { x1: sx(0), y1: P.t, x2: sx(0), y2: H - P.b, stroke: 'var(--border)' }));
+    let dS = '', dP = '';
+    for (let i = 0; i <= 160; i++) {
+      const xv = -4.2 + (i / 160) * 8.4, yP = tSin(xv, n);
+      dS += (i ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + sy(Math.sin(xv)).toFixed(1);
+      if (yP >= -2.2 && yP <= 2.2) dP += (dP ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + Math.max(P.t, Math.min(H - P.b, sy(yP))).toFixed(1);
+    }
+    svg3b.appendChild(GS.svgEl('path', { d: dS, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.6 }));
+    svg3b.appendChild(GS.svgEl('path', { d: dP, fill: 'none', stroke: 'var(--purple)', 'stroke-width': 2.3, 'stroke-dasharray': '6 4' }));
+  }
+  drawB();
+};
+
+GS._bindLab5 = function () {
+  const FNS = { x2: { f: (x) => x * x, a: 0, b: 2, ex: 8 / 3, ym: 4.4 }, sin: { f: (x) => Math.sin(x), a: 0, b: Math.PI, ex: 2, ym: 1.25 } };
+  let key = 'x2';
+  const slider = document.getElementById('l5-slider'), svg = document.getElementById('l5-svg');
+  document.querySelectorAll('#l5-btns .seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      key = b.dataset.fn;
+      document.querySelectorAll('#l5-btns .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+      draw();
+    });
+  });
+  function draw() {
+    const c = FNS[key], n = parseInt(slider.value, 10), dx = (c.b - c.a) / n;
+    document.getElementById('l5-nv').textContent = n;
+    const W = 640, H = 220, P = { l: 44, r: 24, t: 16, b: 28 };
+    const sx = (v) => P.l + ((v - c.a) / (c.b - c.a)) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - (v / c.ym) * (H - P.t - P.b);
+    svg.innerHTML = '';
+    svg.appendChild(GS.svgEl('line', { x1: P.l, y1: H - P.b, x2: W - P.r, y2: H - P.b, stroke: 'var(--border)', 'stroke-width': 1.5 }));
+    svg.appendChild(GS.svgEl('line', { x1: P.l, y1: P.t, x2: P.l, y2: H - P.b, stroke: 'var(--border)', 'stroke-width': 1.5 }));
+    let approx = 0;
+    for (let i = 0; i < n; i++) {
+      const xl = c.a + i * dx, xr = xl + dx, ym = c.f((xl + xr) / 2);
+      approx += ym * dx;
+      svg.appendChild(GS.svgEl('rect', { x: sx(xl), y: sy(ym), width: Math.max(1, sx(xr) - sx(xl)), height: Math.max(0, sy(0) - sy(ym)), fill: 'var(--primary)', 'fill-opacity': 0.22, stroke: 'var(--primary)', 'stroke-width': n > 35 ? 0.6 : 1.1 }));
+    }
+    let d = '';
+    for (let i = 0; i <= 140; i++) {
+      const xv = c.a + (i / 140) * (c.b - c.a);
+      d += (i ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + sy(c.f(xv)).toFixed(1);
+    }
+    svg.appendChild(GS.svgEl('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.8 }));
+    document.getElementById('l5-app').textContent = approx.toFixed(5);
+    document.getElementById('l5-ex').textContent = c.ex.toFixed(5);
+    document.getElementById('l5-err').textContent = Math.abs(approx - c.ex).toFixed(5);
+  }
+  slider.addEventListener('input', draw);
+  draw();
+};
+
+GS._bindLab6 = function () {
+  const slider = document.getElementById('l6-slider'), svg = document.getElementById('l6-svg');
+  function draw() {
+    const C = parseFloat(slider.value);
+    document.getElementById('l6-cv').textContent = C.toFixed(1);
+    document.getElementById('l6-eq').textContent = `当前特解：y = ${C.toFixed(1)} · e^(0.6x)`;
+    const W = 640, H = 215, P = { l: 40, r: 24, t: 16, b: 24 };
+    const sx = (v) => P.l + ((v + 2.4) / 4.8) * (W - P.l - P.r);
+    const sy = (v) => H - P.b - ((v + 3.6) / 7.2) * (H - P.t - P.b);
+    svg.innerHTML = '';
+    svg.appendChild(GS.svgEl('line', { x1: P.l, y1: sy(0), x2: W - P.r, y2: sy(0), stroke: 'var(--border)' }));
+    svg.appendChild(GS.svgEl('line', { x1: sx(0), y1: P.t, x2: sx(0), y2: H - P.b, stroke: 'var(--border)' }));
+    for (let gx = -2.1; gx <= 2.11; gx += 0.35) {
+      for (let gy = -3.0; gy <= 3.01; gy += 0.6) {
+        const ang = Math.atan2(0.6 * gy * ((H - P.t - P.b) / 7.2), (W - P.l - P.r) / 4.8);
+        const cx = sx(gx), cy = sy(gy);
+        svg.appendChild(GS.svgEl('line', { x1: cx - 8 * Math.cos(ang), y1: cy + 8 * Math.sin(ang), x2: cx + 8 * Math.cos(ang), y2: cy - 8 * Math.sin(ang), stroke: 'var(--muted)', opacity: 0.42 }));
+      }
+    }
+    let d = '';
+    for (let i = 0; i <= 140; i++) {
+      const xv = -2.4 + (i / 140) * 4.8, yv = C * Math.exp(0.6 * xv);
+      if (yv >= -3.6 && yv <= 3.6) d += (d ? ' L ' : 'M ') + sx(xv).toFixed(1) + ' ' + sy(yv).toFixed(1);
+    }
+    if (d) svg.appendChild(GS.svgEl('path', { d, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 3 }));
+    svg.appendChild(GS.svgEl('circle', { cx: sx(0), cy: sy(C), r: 5.5, fill: 'var(--danger)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+  }
+  slider.addEventListener('input', draw);
+  draw();
+};
+
+
+window.GS = window.GS || {};
+
+/* 12 Mother-Problem Chains × 4 Progressive Stages = 48 Mind-Opening Problems */
+GS.VARIATION_CHAINS = [
+  /* ============ CH 1 ============ */
+  {
+    id: 'v1a', chapter: 1, title: '等价无穷小：从秒杀到拆项破局',
+    summary: '理解什么时候能直接换、什么时候会被加减法坑死、以及怎么拆项复活等价无穷小',
+    stages: [
+      {
+        stage: 1, name: '母题·建立直觉', diff: 1,
+        delta: '起点母题：最纯净的 0/0 型，直接把 sin(2x) 换成 2x。',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num">sin 2<span class="m">x</span></span><span class="den"><span class="m">x</span></span></span>',
+        opts: ['1', '2', '1/2', '0'], ans: 1,
+        hints: ['先看趋向：x → 0，分子分母都趋于 0（0/0 型）。', '记住等价无穷小：当 □ → 0 时，sin(□) ~ □。', '把 sin 2x 换成 2x，再和分母 x 约分！'],
+        steps: ['x → 0 时，2x → 0，由等价无穷小得 sin 2x ~ 2x。', '原式 = lim (2x / x) = 2。'],
+        mindset: '把 2x 当成一个整体“框框”，任何时候只要框框 → 0，sin(框框) 就能等价换成框框。'
+      },
+      {
+        stage: 2, name: '换皮·上下双换', diff: 2,
+        delta: '对比上一题：分子换成 ln(1+3x)，分母换成 e^(2x)−1，外壳变吓人了，本质完全一样！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num">ln(1 + 3<span class="m">x</span>)</span><span class="den"><span class="m">e</span><sup>2<span class="m">x</span></sup> − 1</span></span>',
+        opts: ['3/2', '2/3', '6', '1'], ans: 0,
+        hints: ['整个式子是纯除法，分子分母都可以放心用等价无穷小！', 'x → 0 时，ln(1+□) ~ □ 且 e^△ − 1 ~ △。', '分子换 3x，分母换 2x，一除即得答案。'],
+        steps: ['当 x → 0 时，ln(1 + 3x) ~ 3x，e^(2x) − 1 ~ 2x。', '原式 = lim (3x / 2x) = 3/2。'],
+        mindset: '看到 0/0 型纯乘除，别被 ln、e、tan、arcsin 的外壳吓到，全部剥皮变成一次项再约分！'
+      },
+      {
+        stage: 3, name: '陷阱·加减法防坑', diff: 3,
+        delta: '对比上一题：分子出现了减法 tan x − sin x！直接换 x − x = 0 会直接做错！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num">tan <span class="m">x</span> − sin <span class="m">x</span></span><span class="den"><span class="m">x</span><sup>3</sup></span></span>',
+        opts: ['0', '1', '1/2', '1/6'], ans: 2,
+        hints: ['⚠️ 加减法不能直接把 tan x 和 sin x 都换成 x！想想能不能把减法变成乘法？', '把 tan x 写成 sin x / cos x，提取公因式 tan x（或 sin x）！', 'tan x − sin x = tan x (1 − cos x)，现在变成乘法了，分别替换 x 和 ½x²！'],
+        steps: ['变减法为乘法：tan x − sin x = tan x (1 − cos x)。', '现在分子是乘积！x → 0 时 tan x ~ x，1 − cos x ~ ½x²。', '原式 = lim (x · ½x²) / x³ = 1/2。'],
+        mindset: '思维跃迁：遇到加减法不能换等价无穷小时，第一反应是「提公因式化为乘积」！记住黄金组合 tan x − sin x ~ ½x³！'
+      },
+      {
+        stage: 4, name: '综合·拆项凑对', diff: 4,
+        delta: '对比上一题：e^(x²) − cos x 既提不出公因式，又不能直接换，怎么办？学会「减 1 加 1」拆项！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num"><span class="m">e</span><sup><span class="m">x</span>²</sup> − cos <span class="m">x</span></span><span class="den"><span class="m">x</span><sup>2</sup></span></span>',
+        opts: ['1/2', '1', '3/2', '2'], ans: 2,
+        hints: ['观察两个熟悉的老朋友：e^(x²) 缺一个 “−1”，而 −cos x 缺一个 “+1”！', '把分子无中生有地拆成：(e^(x²) − 1) + (1 − cos x)，再拆成两个分式相加！', '前一项 (e^(x²)−1)/x² → 1，后一项 (1−cos x)/x² → 1/2，加起来！'],
+        steps: ['分子“减 1 再加 1”：e^(x²) − cos x = (e^(x²) − 1) + (1 − cos x)。', '拆成两个极限相加：lim (e^(x²)−1)/x² + lim (1−cos x)/x²。', '由 e^(x²)−1 ~ x²、1−cos x ~ ½x²，得 1 + 1/2 = 3/2。'],
+        mindset: '思维跃迁：当分子里两个函数在 x=0 处的值都是 1（如 e^□ 和 cos △），用「−1 + 1」拆项是打开高数极限大门的万能钥匙！'
+      }
+    ]
+  },
+  {
+    id: 'v1b', chapter: 1, title: '第二重要极限：吃透一切 1^∞ 变型',
+    summary: '不管底数怎么伪装，统一用「改写 1 + 尾巴」和速算公式 e^lim(尾巴×指数) 通杀',
+    stages: [
+      {
+        stage: 1, name: '母题·标准型', diff: 1,
+        delta: '起点母题：最标准的 1^∞ 型，把 2x 拆成 x · 2。',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→∞</span></span>(1 + <span class="frac"><span class="num">1</span><span class="den"><span class="m">x</span></span></span>)<sup>2<span class="m">x</span></sup>',
+        opts: ['e', 'e²', '2e', '1'], ans: 1,
+        hints: ['回忆第二重要极限：lim (1 + 1/x)^x = e。', '把指数 2x 改写成 [(1 + 1/x)^x]²。', '括号里面趋于 e，外面平方得 e²。'],
+        steps: ['原式 = lim [(1 + 1/x)^x]² = e²。'],
+        mindset: '只要认出 1^∞ 型，立刻套万能公式：原式 = e^{ lim [ (底数 − 1) × 指数 ] }！'
+      },
+      {
+        stage: 2, name: '换皮·x→0 带负号', diff: 2,
+        delta: '对比上一题：趋向变成 x→0，括号里还变成了减号 −3x！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span>(1 − 3<span class="m">x</span>)<sup>1/<span class="m">x</span></sup>',
+        opts: ['e³', 'e⁻³', '−3e', '1/3'], ans: 1,
+        hints: ['先验型：x → 0 时底数 → 1，指数 1/x → ∞，依然是 1^∞ 型！', '底数的“小尾巴”带着负号，是 −3x！', '套万能公式：e^{ lim (−3x) · (1/x) }。'],
+        steps: ['确认为 1^∞ 型，底数 − 1 = −3x，指数 = 1/x。', '算指数极限：lim (−3x · 1/x) = −3。', '所以原极限 = e⁻³。'],
+        mindset: '不要死背正号模板！用「底数 − 1」永远不会漏掉负号。'
+      },
+      {
+        stage: 3, name: '陷阱·假分式伪装', diff: 3,
+        delta: '对比上一题：底数长成 (x+2)/(x−1)，看起来根本没有“1 + 尾巴”！其实拆一下就原形毕露！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→∞</span></span>(<span class="frac"><span class="num"><span class="m">x</span> + 2</span><span class="den"><span class="m">x</span> − 1</span></span>)<sup><span class="m">x</span></sup>',
+        opts: ['e', 'e²', 'e³', 'e⁻¹'], ans: 2,
+        hints: ['x → ∞ 时，(x+2)/(x−1) → 1，指数 x → ∞，这还是 1^∞ 型！', '计算「底数 − 1」：(x+2)/(x−1) − 1 = 3 / (x−1)。', '套万能公式：算 lim [ 3/(x−1) · x ] = 3，答案是 e³！'],
+        steps: ['化为“1 + 尾巴”：(x+2)/(x−1) = 1 + 3/(x−1)。', '算指数极限：lim [ 3x / (x−1) ] = 3。', '因此原极限 = e³。'],
+        mindset: '看到分式底数的幂次极限，先算「底数 − 1」，一眼撕掉伪装！'
+      },
+      {
+        stage: 4, name: '综合·三角 1^∞ 联动', diff: 4,
+        delta: '对比上一题：底数是 cos x，把 1^∞ 和 1−cos x ~ ½x² 两大考点合体了！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span>(cos <span class="m">x</span>)<sup>1/<span class="m">x</span>²</sup>',
+        opts: ['1', 'e', 'e⁻¹/²', 'e¹/²'], ans: 2,
+        hints: ['x → 0 时 cos x → 1，指数 1/x² → ∞，还是 1^∞ 型！', '套万能公式：原式 = e^{ lim (cos x − 1) · (1/x²) }。', '注意符号！cos x − 1 = −(1 − cos x) ~ −½x²！'],
+        steps: ['确认为 1^∞ 型，计算指数极限：lim (cos x − 1) / x²。', '因为 1 − cos x ~ ½x²，所以 cos x − 1 ~ −½x²。', '指数极限 = −1/2，因此原极限 = e⁻¹/²。'],
+        mindset: '思维跃迁：任何 1^∞ 型（不管底数是分式、cos x 还是其它函数），全部统一为 e^{lim[(底数−1)×指数]}，再接等价无穷小或洛必达！'
+      }
+    ]
+  },
+
+  /* ============ CH 2 ============ */
+  {
+    id: 'v2a', chapter: 2, title: '求导与微分：从基础公式到幂指函数',
+    summary: '彻底分清 y\' 和 dy，攻克剥洋葱复合求导、幂指函数陷阱与微分形式不变性',
+    stages: [
+      {
+        stage: 1, name: '母题·基础求微分', diff: 1,
+        delta: '起点母题：先求导，再括号包起来乘 dx！',
+        q: '已知 <span class="m">y = x³ + e<sup>x</sup></span>，求微分 <span class="m">dy</span>：',
+        opts: ['3x² + eˣ', '(3x² + eˣ) dx', '(x³ + eˣ) dx', '3x² dx'], ans: 1,
+        hints: ['微分和导数的关系：dy = y\' · dx。', '逐项求导：(x³)\' = 3x²，(eˣ)\' = eˣ。', '千万别忘了加括号并乘上 dx！'],
+        steps: ['先求导数：y\' = 3x² + eˣ。', '再乘 dx 得微分：dy = (3x² + eˣ) dx。'],
+        mindset: '看到题干问的是“求微分 dy”而不是“求导数 y\'”，脑子里立刻亮红灯：最后必须带 dx！'
+      },
+      {
+        stage: 2, name: '换皮·剥洋葱复合微分', diff: 2,
+        delta: '对比上一题：函数嵌套了两层，别忘了乘上内层的导数！',
+        q: '已知 <span class="m">y</span> = ln(2<span class="m">x</span><sup>2</sup> + 1)，求微分 <span class="m">dy</span>：',
+        opts: ['1/(2x²+1) dx', '4x/(2x²+1) dx', '2x/(2x²+1) dx', '4x/(2x²+1)'], ans: 1,
+        hints: ['分两层：外层 ln(□)，内层 2x² + 1。', '外层求导得 1/(2x²+1)，内层求导得 4x。', '两层相乘再补上 dx！'],
+        steps: ['用链式法则求导：y\' = [1/(2x²+1)] · (2x²+1)\' = 4x / (2x²+1)。', '求微分：dy = [4x / (2x²+1)] dx。'],
+        mindset: '凡是括号里不是光秃秃的单个 x，求导后永远要多问一句：“内层的导数我乘了吗？”'
+      },
+      {
+        stage: 3, name: '陷阱·幂指函数 x^x', diff: 3,
+        delta: '对比上一题：底数和指数都含 x！既不能按幂函数 x^α 求导，也不能按指数函数 a^x 求导！',
+        q: '已知 <span class="m">y = x<sup>x</sup></span>（<span class="m">x &gt; 0</span>），求微分 <span class="m">dy</span>：',
+        opts: ['x·x^(x−1) dx', 'xˣ ln x dx', 'xˣ(ln x + 1) dx', '(ln x + 1) dx'], ans: 2,
+        hints: ['绝招：幂指函数求导，两边同时取自然对数 ln（对数求导法）！', 'ln y = x ln x，两边对 x 求导：左边是 y\'/y，右边用乘法法则！', 'y\'/y = 1·ln x + x·(1/x) = ln x + 1，两边乘 y = xˣ 再乘 dx！'],
+        steps: ['两边取对数：ln y = x ln x。', '两边对 x 求导：y\' / y = (x)\' ln x + x (ln x)\' = ln x + 1。', '解出 y\' = y(ln x + 1) = xˣ(ln x + 1)，故 dy = xˣ(ln x + 1) dx。'],
+        mindset: '思维跃迁：只要看到「底数有 x、指数也有 x」，立刻取 ln 把指数拉下来（或改写成 e^(x ln x)）！'
+      },
+      {
+        stage: 4, name: '综合·从微分反推近似值', diff: 4,
+        delta: '对比上一题：不直接给 f(x)，只告诉你微分 d(f(x)) = cos(2x) dx，怎么估算 f(0.05)？',
+        q: '已知 <span class="m">d[f(x)]</span> = cos(2<span class="m">x</span>) <span class="m">dx</span> 且 <span class="m">f(0) = 1</span>，用微分估算 <span class="m">f(0.05)</span> ≈ ？',
+        opts: ['1.00', '1.05', '1.10', '0.95'], ans: 1,
+        hints: ['因为 df(x) = f\'(x)dx，对照题干一眼读出 f\'(x) = cos(2x)！', '算出在 x₀ = 0 处的斜率 f\'(0) = cos 0 = 1。', '套近似公式 f(0 + 0.05) ≈ f(0) + f\'(0)·0.05！'],
+        steps: ['由 d[f(x)] = f\'(x)dx = cos(2x)dx，立刻得 f\'(x) = cos(2x)。', '所以 f\'(0) = cos 0 = 1。', '套微分近似公式：f(0.05) ≈ f(0) + f\'(0)×0.05 = 1 + 1×0.05 = 1.05。'],
+        mindset: '思维跃迁：微分记号 dy = f\'(x)dx 就像一张身份证，dx 前面乘着的那个式子，天生就是导数 f\'(x)！'
+      }
+    ]
+  },
+  {
+    id: 'v2b', chapter: 2, title: '隐函数求导与切线/近似几何联动',
+    summary: '打通微分近似估算、隐函数求导铁律以及切线法线斜率关系',
+    stages: [
+      {
+        stage: 1, name: '母题·微分估算开方', diff: 1,
+        delta: '起点母题：找最好开方的整数邻居 9，用切线近似曲线。',
+        q: '用微分近似估算 <span class="rad">√<span class="rad-body">9.06</span></span> 的值：',
+        opts: ['3.01', '3.02', '3.03', '3.06'], ans: 0,
+        hints: ['设 f(x) = √x，取好邻居 x₀ = 9，Δx = 0.06。', 'f\'(x) = 1/(2√x)，所以 f\'(9) = 1/6。', '代入 f(9) + f\'(9)·0.06 = 3 + (1/6)×0.06。'],
+        steps: ['取 f(x) = √x, x₀ = 9, Δx = 0.06。', 'f(9) = 3，f\'(9) = 1/(2×3) = 1/6。', '√9.06 ≈ 3 + (1/6)×0.06 = 3.01。'],
+        mindset: '近似计算三步曲：选函数 → 找好算的邻居 x₀ → 起点值 + 导数×零头。'
+      },
+      {
+        stage: 2, name: '换皮·隐函数求导', diff: 2,
+        delta: '对比上一题：曲线方程是圆 x²+y²=5，不用开根号解 y，直接两边求导！',
+        q: '由方程 <span class="m">x² + y² = 5</span> 确定隐函数 <span class="m">y(x)</span>，求在点 (1, 2) 处的导数 <span class="m">y\'</span>：',
+        opts: ['1/2', '−1/2', '−2', '2'], ans: 1,
+        hints: ['方程两边同时对 x 求导，记住：对 y 求导必乘 y\'！', '2x + 2y·y\' = 0 ⇒ y\' = −x/y。', '把 x = 1, y = 2 直接代进去！'],
+        steps: ['两边对 x 求导：2x + 2y·y\' = 0。', '解出 y\' = −x / y。', '代入点 (1, 2) 得 y\' = −1/2。'],
+        mindset: '隐函数求某一点导数，求出导数式子后立刻代数字最省事，千万别去傻傻解出显式 y！'
+      },
+      {
+        stage: 3, name: '陷阱·先找 y 再求导', diff: 3,
+        delta: '对比上一题：题目只给了 x = 0，没直接给 y 的值！而且式子里还有乘积 xy！',
+        q: '由 <span class="m">e<sup>y</sup> + xy = e</span> 确定隐函数 <span class="m">y(x)</span>，求 <span class="m">y\'|<sub>x=0</sub></span>：',
+        opts: ['−1/e', '1/e', '−1', '0'], ans: 0,
+        hints: ['先找对应的 y 值！把 x = 0 代入原方程 e^y + 0 = e，立刻算出 y = 1！', '两边对 x 求导：e^y·y\' + (1·y + x·y\') = 0（xy 必须用乘法法则！）。', '把 x = 0, y = 1 代入上式解出 y\'！'],
+        steps: ['当 x = 0 时，代入原方程得 e^y = e ⇒ y = 1。', '两边对 x 求导：e^y·y\' + y + x·y\' = 0。', '代入 x = 0, y = 1：e·y\' + 1 + 0 = 0 ⇒ y\' = −1/e。'],
+        mindset: '思维跃迁：隐函数求导只给 x 坐标时，第一步永远是「代回原方程找配套的 y」！'
+      },
+      {
+        stage: 4, name: '综合·切线与法线联动', diff: 4,
+        delta: '对比上一题：问的不是切线，而是垂直于切线的「法线方程」！',
+        q: '求曲线 <span class="m">y</span> = ln <span class="m">x</span> 在点 (1, 0) 处的<strong>法线方程</strong>：',
+        opts: ['y = x − 1', 'y = −x + 1', 'y = −x − 1', 'y = x + 1'], ans: 1,
+        hints: ['先求切线斜率 k切 = y\'(1)。因为 (ln x)\' = 1/x，所以 k切 = 1。', '法线与切线垂直，记住口诀：斜率相乘等于 −1，即 k法 = −1 / k切！', '用点斜式 y − 0 = (−1)(x − 1) 整理！'],
+        steps: ['求切线斜率：y\' = 1/x ⇒ k切 = y\'(1) = 1。', '求法线斜率：k法 = −1 / k切 = −1。', '过点 (1, 0) 的点斜式：y − 0 = −1·(x − 1) ⇒ y = −x + 1。'],
+        mindset: '思维跃迁：导数 = 切线斜率 k；法线斜率 = −1/k。点斜式 y − y₀ = k(x − x₀) 一招搞定所有切法线题！'
+      }
+    ]
+  },
+
+  /* ============ CH 3 ============ */
+  {
+    id: 'v3a', chapter: 3, title: '洛必达法则：会用、会转、更要会避坑',
+    summary: '什么时候能用洛必达、0·∞ 怎么翻身、以及洛必达失效时怎么自救',
+    stages: [
+      {
+        stage: 1, name: '母题·标准 0/0 洛必达', diff: 1,
+        delta: '起点母题：最标准的 0/0 型，上下各自求导两次出结果。',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num"><span class="m">e<sup>x</sup></span> − 1 − <span class="m">x</span></span><span class="den"><span class="m">x</span><sup>2</sup></span></span>',
+        opts: ['0', '1', '1/2', '2'], ans: 2,
+        hints: ['验证 0/0 型后，分子分母各自求导！', '第 1 次求导得 (eˣ − 1) / (2x)，依然是 0/0 型。', '再求一次导（或用等价无穷小）得 eˣ / 2 → 1/2。'],
+        steps: ['0/0 型，第 1 次洛必达：lim (eˣ − 1) / (2x)。', '第 2 次洛必达：lim eˣ / 2 = 1/2。'],
+        mindset: '洛必达可以连续用，但每次用之前都要确认“现在还是 0/0 或 ∞/∞ 吗？”'
+      },
+      {
+        stage: 2, name: '换皮·0·∞ 翻身变分式', diff: 2,
+        delta: '对比上一题：不是分式，是乘法 x · ln x！必须先制造分母！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0⁺</span></span><span class="m">x</span> ln <span class="m">x</span>',
+        opts: ['0', '−1', '−∞', '1'], ans: 0,
+        hints: ['0·∞ 型无法直接洛必达，要把其中一项翻到分母变倒数！', '口诀：把幂函数 x 翻下去变成 1/x（别把 ln x 翻下去，求导会越求越丑）。', '对 ln x / (1/x) 用洛必达，得 (1/x) / (−1/x²) = −x → 0！'],
+        steps: ['改写为 ∞/∞ 型：lim [ ln x / (1/x) ]。', '上下求导：lim [ (1/x) / (−1/x²) ] = lim (−x) = 0。'],
+        mindset: '0·∞ 变形铁律：保留 ln x 在分子，把 x 翻到分母变成 1/x，一次洛必达直接把 ln 消灭干净！'
+      },
+      {
+        stage: 3, name: '陷阱·洛必达失效反杀', diff: 3,
+        delta: '对比上一题：看起来是 ∞/∞ 型，但上下求导后变成 1 + cos x 震荡不存在！不能乱说极限不存在！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→∞</span></span><span class="frac"><span class="num"><span class="m">x</span> + sin <span class="m">x</span></span><span class="den"><span class="m">x</span></span></span>',
+        opts: ['不存在', '0', '1', '2'], ans: 2,
+        hints: ['⚠️ 如果用洛必达得 1 + cos x，x→∞ 时震荡无极限——注意：洛必达失效 ≠ 原极限不存在！', '把分式拆成两项：x/x + (sin x)/x = 1 + (sin x)/x！', 'sin x 有界（在 [−1,1] 内），除以 ∞ 趋于 0！'],
+        steps: ['直接拆项：原式 = lim (1 + sin x / x)。', 'x → ∞ 时，|sin x| ≤ 1 为有界量，1/x → 0，乘积 → 0。', '所以原极限 = 1 + 0 = 1。'],
+        mindset: '思维跃迁：洛必达是充分条件不是必要条件！遇到 sin x / cos x 在 x→∞ 时，优先用「拆项 + 有界乘无穷小 = 0」！'
+      },
+      {
+        stage: 4, name: '综合·0^0 型幂指极限', diff: 4,
+        delta: '对比上一题：底数和指数都趋于 0（0^0 型）！用取对数把底数指数分离，瞬间变回第 2 阶的 x ln x！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0⁺</span></span><span class="m">x<sup>x</sup></span>',
+        opts: ['0', '1', 'e', '不存在'], ans: 1,
+        hints: ['任何“变底数、变指数”的未定式（0^0, ∞^0, 1^∞），万能法宝是改写成 e^(指数·ln底数)！', 'x^x = e^(x ln x)。', '刚才第 2 阶已经证明了 lim(x→0⁺) x ln x = 0，所以结果是 e⁰ = 1！'],
+        steps: ['恒等变形：x^x = e^(x ln x)。', '算指数极限：lim(x→0⁺) x ln x = 0。', '由连续性得原极限 = e⁰ = 1。'],
+        mindset: '思维跃迁：看到 u(x)^v(x) 型极限别慌，写成 e^{v(x) ln u(x)}，所有幂指未定式立刻降维成普通乘法极限！'
+      }
+    ]
+  },
+  {
+    id: 'v3b', chapter: 3, title: '导数看图形：极值、拐点与不等式证明',
+    summary: '分清驻点≠极值点，并学会用导数单调性一招秒杀高数不等式证明',
+    stages: [
+      {
+        stage: 1, name: '母题·三次函数极值', diff: 1,
+        delta: '起点母题：求导找驻点，左增右减极大，左减右增极小。',
+        q: '函数 <span class="m">f(x) = x³ − 3x</span> 的极大值是：',
+        opts: ['−2', '0', '2', '3'], ans: 2,
+        hints: ['求一阶导 f\'(x) = 3x² − 3 = 3(x−1)(x+1)。', '驻点为 x = −1 和 x = 1。在 x = −1 左侧 f\'>0，右侧 f\'<0。', '极大值在 x = −1 处取得，算 f(−1)！'],
+        steps: ['f\'(x) = 3(x² − 1) = 0 ⇒ x = −1, 1。', 'x < −1 时增，−1 < x < 1 时减，故 x = −1 为极大值点。', '极大值 f(−1) = (−1)³ − 3(−1) = 2。'],
+        mindset: '极值是“函数值 y”，极值点是“横坐标 x”，审题看清问的是值还是点！'
+      },
+      {
+        stage: 2, name: '换皮·含指数函数求最值', diff: 2,
+        delta: '对比上一题：换成 xe^(−x)，注意 e^(−x) 永远 > 0，判断正负只看前面的括号！',
+        q: '函数 <span class="m">f(x) = x e<sup>−x</sup></span> 的最大值是：',
+        opts: ['1', 'e', '1/e', '0'], ans: 2,
+        hints: ['用乘法法则求导：f\'(x) = e^(−x) − x e^(−x) = (1 − x) e^(−x)。', '因为 e^(−x) > 0 恒成立，f\'(x) 的正负完全由 (1 − x) 决定！', 'x < 1 时增，x > 1 时减，唯一极大值就是最大值 f(1)！'],
+        steps: ['f\'(x) = (1 − x)e^(−x)，令其为 0 得唯一驻点 x = 1。', 'x < 1 时 f\' > 0（增），x > 1 时 f\' < 0（减）。', '最大值 f(1) = 1·e⁻¹ = 1/e。'],
+        mindset: '含 e^□ 的导数题是送分题：提取公因式 e^□ 后它恒正，直接忽略它，只看剩下因子的正负！'
+      },
+      {
+        stage: 3, name: '陷阱·驻点不一定是极值点', diff: 3,
+        delta: '对比上一题：f\'(0) = 0 的点一定有极值吗？看看最经典的反例 f(x) = x³！',
+        q: '对于函数 <span class="m">f(x) = x³</span>，点 <span class="m">x = 0</span> 处是：',
+        opts: ['极大值点', '极小值点', '既非极值点也非拐点', '不是极值点，但 (0,0) 是拐点'], ans: 3,
+        hints: ['算一阶导 f\'(x) = 3x²，它在 x = 0 左右两侧都是正的（一直递增，没拐回头）！', '既然左右都是上升，就不是山峰也不是山谷，所以不是极值点！', '再算二阶导 f\'\'(x) = 6x，在 x = 0 左负右正变号了，所以是拐点！'],
+        steps: ['f\'(x) = 3x² ≥ 0，在 x = 0 左右不变号 ⇒ 不是极值点。', 'f\'\'(x) = 6x，x < 0 时 f\'\' < 0，x > 0 时 f\'\' > 0（变号）⇒ (0, 0) 是拐点。'],
+        mindset: '思维跃迁：一阶导为 0 只是极值的“嫌疑人”，必须左右变号才能定案！'
+      },
+      {
+        stage: 4, name: '综合·导数秒杀不等式证明', diff: 4,
+        delta: '对比上一题：没有让你画图，而是问你不等式关系——把不等式移项构造辅助函数，用单调性一击必杀！',
+        q: '当 <span class="m">x &gt; 0</span> 时，比较 ln(1 + <span class="m">x</span>) 与 <span class="m">x</span> 的大小关系（通过构造 <span class="m">g(x) = x −</span> ln(1+<span class="m">x</span>)）：',
+        opts: ['ln(1+x) > x', 'ln(1+x) < x', 'ln(1+x) = x', '大小随 x 变化'], ans: 1,
+        hints: ['构造辅助函数 g(x) = x − ln(1+x)，先算起点值 g(0) = 0 − ln 1 = 0。', '对 g(x) 求导：g\'(x) = 1 − 1/(1+x) = x / (1+x)。', '当 x > 0 时 g\'(x) > 0，说明 g(x) 从 0 出发一路上升，恒大于 0！'],
+        steps: ['令 g(x) = x − ln(1+x)，有 g(0) = 0。', '求导：g\'(x) = 1 − 1/(1+x) = x/(1+x) > 0（当 x > 0）。', '故 g(x) 在 (0,+∞) 严格递增 ⇒ g(x) > g(0) = 0 ⇒ ln(1+x) < x。'],
+        mindset: '思维跃迁：高数证明不等式 90% 的套路都是「移项造函数 → 算端点 = 0 → 求导证单调」！'
+      }
+    ]
+  },
+
+  /* ============ CH 4 ============ */
+  {
+    id: 'v4a', chapter: 4, title: '凑微分百变家族：一眼认出藏着的导数',
+    summary: '从补常数系数，到复合分式、隐藏 1/x、再到拆分子组合，彻底练出凑微分的“火眼金睛”',
+    stages: [
+      {
+        stage: 1, name: '母题·补常数系数', diff: 1,
+        delta: '起点母题：dx 变 d(2x+1) 缺个 2，外面补 1/2 抵消。',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="frac"><span class="num"><span class="m">dx</span></span><span class="den">2<span class="m">x</span> + 1</span></span>',
+        opts: ['ln|2x+1| + C', '½ ln|2x+1| + C', '2 ln|2x+1| + C', '−1/(2x+1)² + C'], ans: 1,
+        hints: ['想把 dx 凑成 d(2x+1)。', '因为 d(2x+1) = 2dx，所以 dx = ½ d(2x+1)。', '套 ∫(1/u)du = ln|u| + C，外面带着 ½！'],
+        steps: ['原式 = ½ ∫ [1/(2x+1)] d(2x+1) = ½ ln|2x+1| + C。'],
+        mindset: '凑线性式 d(ax+b) 永远记得外面乘 1/a，口算时可以反过来求导检验！'
+      },
+      {
+        stage: 2, name: '换皮·二次分母凑分子', diff: 2,
+        delta: '对比上一题：分母变成 x²+1，分子多了一个 x——那个 x 不是麻烦，是来帮你凑 d(x²+1) 的救星！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="frac"><span class="num"><span class="m">x</span></span><span class="den"><span class="m">x</span><sup>2</sup> + 1</span></span> <span class="m">dx</span>',
+        opts: ['arctan x + C', 'ln(x²+1) + C', '½ ln(x²+1) + C', '2 ln(x²+1) + C'], ans: 2,
+        hints: ['分母 x² + 1 的导数是 2x，分子正好有个 x！', '把 x dx 凑成 ½ d(x² + 1)！', '因为 x² + 1 恒大于 0，绝对值可以换成小括号。'],
+        steps: ['因为 d(x²+1) = 2x dx，所以 x dx = ½ d(x²+1)。', '原式 = ½ ∫ [1/(x²+1)] d(x²+1) = ½ ln(x²+1) + C。'],
+        mindset: '看到分子次数正好比分母少 1（如 x / (x²+1)），十有八九直接往 ln(分母) 上凑！'
+      },
+      {
+        stage: 3, name: '陷阱·藏在分母里的 1/x', diff: 3,
+        delta: '对比上一题：分母是 x · ln x，看着毫无头绪？把 1/x 单独揪出来，它就是 ln x 的导数！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="frac"><span class="num"><span class="m">dx</span></span><span class="den"><span class="m">x</span> ln <span class="m">x</span></span></span>',
+        opts: ['(ln x)² + C', 'ln|ln x| + C', '1/(ln x) + C', 'x ln x + C'], ans: 1,
+        hints: ['把 1/(x ln x) 拆成 (1 / ln x) · (1/x)！', '想起谁的导数是 1/x？就是 ln x！所以 (1/x) dx = d(ln x)！', '变成 ∫ (1/u) du，其中 u = ln x！'],
+        steps: ['原式 = ∫ (1 / ln x) · (1/x dx) = ∫ (1 / ln x) d(ln x)。', '把 ln x 看成整体 u，得 ln|ln x| + C。'],
+        mindset: '思维跃迁：积分里只要看到 ln x 和分母上的 x 同时出现，立刻条件反射：(1/x)dx = d(ln x)！'
+      },
+      {
+        stage: 4, name: '综合·拆分子一分为二', diff: 4,
+        delta: '对比上一题：分子变成 x + 1，单独凑凑不出来？把分子拆成 x 和 1 两个分式，一个是 ln，一个是 arctan！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="frac"><span class="num"><span class="m">x</span> + 1</span><span class="den"><span class="m">x</span><sup>2</sup> + 1</span></span> <span class="m">dx</span>',
+        opts: ['½ ln(x²+1) + arctan x + C', 'ln(x²+1) + arctan x + C', '½ ln(x²+1) + arcsin x + C', 'arctan(x+1) + C'], ans: 0,
+        hints: ['分子是加法，分母是整体：果断拆成 x/(x²+1) + 1/(x²+1)！', '第一项刚在第 2 阶算过，是 ½ ln(x²+1)！', '第二项 1/(x²+1) 是基本积分公式 arctan x！'],
+        steps: ['拆项：原式 = ∫ [x/(x²+1)] dx + ∫ [1/(x²+1)] dx。', '第一项凑微分得 ½ ln(x²+1)；第二项套公式得 arctan x。', '合并得 ½ ln(x²+1) + arctan x + C。'],
+        mindset: '思维跃迁：遇到「一次式 / 二次式」，永远拆成「凑分母导数（出 ln）」+「常数 / 二次式（出 arctan）」！'
+      }
+    ]
+  },
+  {
+    id: 'v4b', chapter: 4, title: '分部积分「反对幂指三」全通关',
+    summary: '掌握单函数硬凑 1、幂对组合以及最经典的两次分部“循环移项”大法',
+    stages: [
+      {
+        stage: 1, name: '母题·幂×指标准型', diff: 1,
+        delta: '起点母题：反对幂指三，指在幂后，eˣ 先凑进 d 里。',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="m">x e<sup>x</sup> dx</span>',
+        opts: ['(x + 1)eˣ + C', '(x − 1)eˣ + C', 'x eˣ + C', '½x² eˣ + C'], ans: 1,
+        hints: ['口诀「反对幂指三」：指排在幂后，把 eˣdx 写成 d(eˣ)。', '套 ∫ u dv = uv − ∫ v du，得 x eˣ − ∫ eˣ dx。', '算出结果并整理公因式 eˣ。'],
+        steps: ['∫ x d(eˣ) = x eˣ − ∫ eˣ dx = x eˣ − eˣ + C = (x − 1)eˣ + C。'],
+        mindset: '分部积分的目的，就是把前面讨厌的幂函数 x 求导降次成 1！'
+      },
+      {
+        stage: 2, name: '换皮·孤单 ln x 硬套分部', diff: 2,
+        delta: '对比上一题：只有 ln x 一个函数，怎么用分部？把隐藏的系数 1 当成幂函数 x⁰！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span>ln <span class="m">x dx</span>',
+        opts: ['1/x + C', 'x ln x + C', 'x ln x − x + C', 'x ln x + x + C'], ans: 2,
+        hints: ['把 ln x 看成 ln x · 1，这里 u = ln x，dv = dx（即 v = x）！', '套公式：x ln x − ∫ x · d(ln x)。', 'd(ln x) = (1/x) dx，和前面的 x 一约分变成 ∫ 1 dx = x！'],
+        steps: ['套分部积分：∫ ln x dx = x ln x − ∫ x · (1/x) dx。', '= x ln x − ∫ 1 dx = x ln x − x + C。'],
+        mindset: '见到孤零零的 ln x、arctan x、arcsin x，直接把 dx 当成 dv 做分部积分，求导瞬间消灭反三角和对数！'
+      },
+      {
+        stage: 3, name: '陷阱·幂×对谁进 d 里？', diff: 3,
+        delta: '对比上一题：这次是 x · ln x！千万别把 ln x 往 d 里塞，对口诀「反、对、幂、指、三」，幂在后面！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="m">x</span> ln <span class="m">x dx</span>',
+        opts: ['½x² ln x − ¼x² + C', '½x² ln x − ½x² + C', 'x² ln x − x² + C', '½x² ln x + ¼x² + C'], ans: 0,
+        hints: ['口诀里“对”在“幂”前，所以排后面的幂函数 x 先凑进 d 里：x dx = d(½x²)！', '套公式：½x² ln x − ∫ ½x² · (1/x) dx。', '后面化简成 −½ ∫ x dx = −¼x²！'],
+        steps: ['原式 = ∫ ln x d(½x²) = ½x² ln x − ½ ∫ x² · (1/x) dx。', '= ½x² ln x − ½ ∫ x dx = ½x² ln x − ¼x² + C。'],
+        mindset: '思维跃迁：遇到 ln x，宁可把幂函数升次凑进 d 里，也绝不把 ln x 凑进 d 里！'
+      },
+      {
+        stage: 4, name: '综合·两次分部循环回归', diff: 4,
+        delta: '对比上一题：eˣ 和 sin x 怎么求导都消不掉！做两次分部，原积分自己跑回来，移项除以 2 秒杀！',
+        q: '计算：<span class="intg"><span class="sym">∫</span></span><span class="m">e<sup>x</sup></span> sin <span class="m">x dx</span>',
+        opts: ['½ eˣ(sin x − cos x) + C', '½ eˣ(sin x + cos x) + C', 'eˣ(sin x − cos x) + C', '½ eˣ(cos x − sin x) + C'], ans: 0,
+        hints: ['设原积分 = I，把 eˣdx = d(eˣ) 做第 1 次分部：I = eˣ sin x − ∫ eˣ cos x dx。', '对后面的 ∫ eˣ cos x dx 再用同样策略做第 2 次分部：= eˣ cos x + ∫ eˣ sin x dx。', '合起来 I = eˣ sin x − eˣ cos x − I，把右边的 −I 移到左边得 2I！'],
+        steps: ['记 I = ∫ eˣ sin x dx。第 1 次分部：I = eˣ sin x − ∫ eˣ cos x dx。', '第 2 次分部：∫ eˣ cos x dx = eˣ cos x + ∫ eˣ sin x dx = eˣ cos x + I。', '代回得 I = eˣ sin x − eˣ cos x − I ⇒ 2I = eˣ(sin x − cos x) ⇒ I = ½eˣ(sin x − cos x) + C。'],
+        mindset: '思维跃迁：「指×三」分部积分是“打太极”——两次分部后原积分反号重现，把它当未知数 I 移项解方程！'
+      }
+    ]
+  },
+
+  /* ============ CH 5 ============ */
+  {
+    id: 'v5a', chapter: 5, title: '定积分巧算：奇偶、绝对值与几何秒杀',
+    summary: '别一看到定积分就硬算原函数！学会看对称性、拆绝对值、认半圆面积 1 秒出答案',
+    stages: [
+      {
+        stage: 1, name: '母题·牛顿-莱布尼茨', diff: 1,
+        delta: '起点母题：找原函数，代上限减下限。',
+        q: '计算：<span class="intg"><span class="sym">∫</span><span class="bounds"><span>1</span><span>0</span></span></span>3<span class="m">x</span><sup>2</sup> <span class="m">dx</span>',
+        opts: ['1', '3', '1/3', '0'], ans: 0,
+        hints: ['3x² 的原函数就是 x³。', '代入上限 1 减下限 0：1³ − 0³。', '直接得 1！'],
+        steps: ['原式 = [x³]₀¹ = 1³ − 0³ = 1。'],
+        mindset: '定积分结果是一个具体数字，不再需要写 +C。'
+      },
+      {
+        stage: 2, name: '换皮·对称区间偶倍奇零', diff: 2,
+        delta: '对比上一题：区间变成对称的 [−2, 2]，直接用「偶倍奇零」砍掉高次奇函数！',
+        q: '计算：<span class="intg"><span class="sym">∫</span><span class="bounds"><span>2</span><span>−2</span></span></span>(<span class="m">x</span><sup>5</sup> + 3<span class="m">x</span><sup>2</sup>) <span class="m">dx</span>',
+        opts: ['0', '8', '16', '32'], ans: 2,
+        hints: ['区间 [−2, 2] 关于原点对称！', 'x⁵ 是奇函数，积分为 0；3x² 是偶函数，变成 2 倍 [0, 2] 积分！', '算 2 × [x³]₀² = 2 × 8。'],
+        steps: ['由偶倍奇零：∫ x⁵dx = 0，原式 = 2 ∫₀² 3x² dx = 2[x³]₀² = 16。'],
+        mindset: '看到上下限互为相反数 [−a, a]，第一秒先查奇偶性，这是期末考最爱的送分捷径！'
+      },
+      {
+        stage: 3, name: '陷阱·绝对值积分防错', diff: 3,
+        delta: '对比上一题：|x| 是偶函数不是奇函数！千万别顺手把 |x| 当成 x 算成 0！',
+        q: '计算：<span class="intg"><span class="sym">∫</span><span class="bounds"><span>1</span><span>−1</span></span></span>|<span class="m">x</span>| <span class="m">dx</span>',
+        opts: ['0', '1/2', '1', '2'], ans: 2,
+        hints: ['画出 y = |x| 的图像（一个 V 字形），它关于 y 轴对称，是偶函数！', '用偶函数性质：原式 = 2 ∫₀¹ |x| dx = 2 ∫₀¹ x dx！', '2 × [½x²]₀¹ = 1（或者看成两个直角边为 1 的三角形面积之和）。'],
+        steps: ['|x| 是偶函数，在 [0, 1] 上 |x| = x。', '原式 = 2 ∫₀¹ x dx = 2 · [½x²]₀¹ = 1。'],
+        mindset: '思维跃迁：遇到绝对值积分，先找绝对值里面的零点「分段脱绝对值」，再分别积分！'
+      },
+      {
+        stage: 4, name: '综合·半圆几何意义 1 秒秒杀', diff: 4,
+        delta: '对比上一题：√(4 − x²) 用三角换元要写半页纸，用定积分几何意义 1 秒口算！',
+        q: '计算：<span class="intg"><span class="sym">∫</span><span class="bounds"><span>2</span><span>−2</span></span></span><span class="rad">√<span class="rad-body">4 − <span class="m">x</span><sup>2</sup></span></span> <span class="m">dx</span>',
+        opts: ['2π', '4π', 'π', '4'], ans: 0,
+        hints: ['设 y = √(4 − x²)，两边平方得 x² + y² = 4 且 y ≥ 0，这是什么图形？', '它就是以原点为圆心、半径 R = 2 的上半圆！', '定积分 = 上半圆面积 = ½ · π · R² = ½ · π · 2²！'],
+        steps: ['被积函数 y = √(4 − x²) 表示半径 R = 2 的上半圆，积分区间 [−2, 2] 正好覆盖整个上半圆。', '由定积分几何意义，原式 = ½ π R² = ½ π · 4 = 2π。'],
+        mindset: '思维跃迁：见到 ∫[−R 到 R] √(R²−x²) dx 直接写 ½πR²；见到 [0 到 R] 直接写 ¼πR²，不用动笔换元！'
+      }
+    ]
+  },
+  {
+    id: 'v5b', chapter: 5, title: '变上限积分：上限求导与极限联动',
+    summary: '从单变量上限，到复合上限链式法则、下限反转，再到压轴的「变上限 + 洛必达」',
+    stages: [
+      {
+        stage: 1, name: '母题·基础上限求导', diff: 1,
+        delta: '起点母题：积分和求导抵消，把积分变量 t 直接换成上限 x。',
+        q: '求导数：<span class="frac"><span class="num"><span class="m">d</span></span><span class="den"><span class="m">dx</span></span></span><span class="intg"><span class="sym">∫</span><span class="bounds"><span><span class="m">x</span></span><span>0</span></span></span>sin(<span class="m">t</span><sup>2</sup>) <span class="m">dt</span>',
+        opts: ['sin(x²)', '2x sin(x²)', 'cos(x²)', '−cos(x²)'], ans: 0,
+        hints: ['不要试图去算 sin(t²) 的原函数（它根本积不出来）！', '微积分基本定理：[∫₀ˣ f(t)dt]\' = f(x)。', '直接把被积函数里的 t 替换成上限 x 即可！'],
+        steps: ['直接套变上限积分求导公式，把 t 换成 x，得 sin(x²)。'],
+        mindset: '越是积不出来的怪函数（sin(t²)、e^(t²)），放在变上限积分求导里越是送分题！'
+      },
+      {
+        stage: 2, name: '换皮·复合上限别忘乘导数', diff: 2,
+        delta: '对比上一题：上限变成了 x²！替换完 t 之后，必须乘以上限 (x²)\' = 2x！',
+        q: '求导数：<span class="frac"><span class="num"><span class="m">d</span></span><span class="den"><span class="m">dx</span></span></span><span class="intg"><span class="sym">∫</span><span class="bounds"><span><span class="m">x</span>²</span><span>0</span></span></span><span class="m">e<sup>t</sup> dt</span>',
+        opts: ['e^(x²)', '2x e^(x²)', 'x² e^(x²)', '2x e^(x²) − 1'], ans: 1,
+        hints: ['这是变上限积分 + 链式法则的组合！', '公式：[∫ₐ^{g(x)} f(t)dt]\' = f(g(x)) · g\'(x)。', '把 t 换成 x² 得 e^(x²)，再乘 (x²)\' = 2x！'],
+        steps: ['套复合变上限求导公式：e^(x²) · (x²)\' = 2x e^(x²)。'],
+        mindset: '记住万能口诀：「代上限，乘上限导；减去代下限，乘下限导」！'
+      },
+      {
+        stage: 3, name: '陷阱·x 藏在下限里', diff: 3,
+        delta: '对比上一题：x 跑到了下限！先交换上下限并加一个负号！',
+        q: '求导数：<span class="frac"><span class="num"><span class="m">d</span></span><span class="den"><span class="m">dx</span></span></span><span class="intg"><span class="sym">∫</span><span class="bounds"><span>1</span><span><span class="m">x</span></span></span></span>cos(<span class="m">t</span><sup>2</sup>) <span class="m">dt</span>',
+        opts: ['cos(x²)', '−cos(x²)', '−2x sin(x²)', 'cos(1) − cos(x²)'], ans: 1,
+        hints: ['x 在下限，常数 1 在上限！', '调换上下限要变号：∫ₓ¹ f(t)dt = −∫₁ˣ f(t)dt。', '再对 −∫₁ˣ cos(t²)dt 求导，前面留着负号！'],
+        steps: ['交换上下限：原式 = − d/dx ∫₁ˣ cos(t²) dt = −cos(x²)。'],
+        mindset: '思维跃迁：下限是变量时，永远先翻转上下限加负号，零失误！'
+      },
+      {
+        stage: 4, name: '综合·变上限 + 洛必达压轴', diff: 4,
+        delta: '对比上一题：把变上限积分塞进了 0/0 型极限里，大一期末最高频压轴题！',
+        q: '求极限：<span class="lim"><span class="op">lim</span><span class="sub">x→0</span></span><span class="frac"><span class="num"><span class="intg"><span class="sym">∫</span><span class="bounds"><span><span class="m">x</span></span><span>0</span></span></span>sin(<span class="m">t</span><sup>2</sup>) <span class="m">dt</span></span><span class="den"><span class="m">x</span><sup>3</sup></span></span>',
+        opts: ['0', '1', '1/3', '1/2'], ans: 2,
+        hints: ['x → 0 时分子从 0 积到 0 等于 0，分母也等于 0，是标准的 0/0 型！', '立刻用洛必达法则：分子用变上限求导，分母求导变 3x²！', '得到 lim sin(x²) / (3x²)，再用等价无穷小 sin(x²) ~ x²！'],
+        steps: ['0/0 型，用洛必达法则：原式 = lim [ sin(x²) / (3x²) ]。', '因为 x → 0 时 sin(x²) ~ x²，所以 = lim [ x² / (3x²) ] = 1/3。'],
+        mindset: '思维跃迁：在极限题里见到变上限积分，100% 是让你用「洛必达法则」把积分号求导脱掉！'
+      }
+    ]
+  },
+
+  /* ============ CH 6 ============ */
+  {
+    id: 'v6a', chapter: 6, title: '一阶微分方程：分离、线性与几何建模',
+    summary: '认出方程长相，选对解法（可分离 / 线性 / 换元），并能从几何描述自己列方程',
+    stages: [
+      {
+        stage: 1, name: '母题·可分离求特解', diff: 1,
+        delta: '起点母题：最简单的指数增长方程 y\' = 2y。',
+        q: '求 <span class="m">y\' = 2y</span> 满足 <span class="m">y(0) = 1</span> 的特解：',
+        opts: ['y = eˣ', 'y = e^(2x)', 'y = 2eˣ', 'y = x² + 1'], ans: 1,
+        hints: ['分离变量：(1/y)dy = 2dx。', '两边积分得 ln|y| = 2x + C₁ ⇒ y = Ce^(2x)。', '代入 x = 0, y = 1 得 C = 1。'],
+        steps: ['分离变量积分得通解 y = Ce^(2x)。', '由 y(0) = C = 1，得特解 y = e^(2x)。'],
+        mindset: '看到 y\' = ky，直接秒答通解 y = Ce^(kx)，物理化学高数天天见！'
+      },
+      {
+        stage: 2, name: '换皮·一阶线性套公式', diff: 2,
+        delta: '对比上一题：右边多了自由项 e^(−x)，分不开变量了，换一阶线性公式！',
+        q: '求 <span class="m">y\' + y = e<sup>−x</sup></span> 的通解：',
+        opts: ['y = (x + C)e⁻ˣ', 'y = C e⁻ˣ + 1', 'y = (x + C)eˣ', 'y = x e⁻ˣ + C'], ans: 0,
+        hints: ['对照 y\' + P(x)y = Q(x)，认出 P = 1, Q = e^(−x)。', '先算 ∫ Pdx = x，所以 e^(∫Pdx) = eˣ，e^(−∫Pdx) = e^(−x)。', '套公式 y = e^(−x) [ ∫ e^(−x)·eˣ dx + C ] = e^(−x)(x + C)！'],
+        steps: ['P(x) = 1, Q(x) = e⁻ˣ，∫ Pdx = x。', '套公式 y = e⁻ˣ(∫ e⁻ˣ·eˣ dx + C) = e⁻ˣ(∫ 1 dx + C) = (x + C)e⁻ˣ。'],
+        mindset: '只要方程里 y 和 y\' 都是一次的（没有 y²、sin y），移项都能写成一阶线性标准式直接套公式！'
+      },
+      {
+        stage: 3, name: '陷阱·齐次方程令 u = y/x', diff: 3,
+        delta: '对比上一题：y\' = y/x + 1，变量直接分不开，但它是 y/x 的函数！令 u = y/x 瞬间变可分离！',
+        q: '求齐次微分方程 <span class="m">y\'</span> = <span class="frac"><span class="num"><span class="m">y</span></span><span class="den"><span class="m">x</span></span></span> + 1（<span class="m">x &gt; 0</span>）的通解：',
+        opts: ['y = x ln x + C', 'y = x(ln x + C)', 'y = ln x + Cx', 'y = C x eˣ'], ans: 1,
+        hints: ['令 u = y/x，即 y = ux，两边求导得 y\' = u + x·u\'！', '代入原方程：u + x·u\' = u + 1 ⇒ 两边 u 抵消，得 x·u\' = 1！', 'du = (1/x)dx ⇒ u = ln x + C ⇒ 乘回 x 得 y = x(ln x + C)！'],
+        steps: ['令 y = ux，则 y\' = u + xu\'。', '代入原方程得 u + xu\' = u + 1 ⇒ u\' = 1/x ⇒ u = ln x + C。', '还原 y = ux 得通解 y = x(ln x + C)（注意 C 也乘着 x！）。'],
+        mindset: '思维跃迁：齐次方程换元 y = ux 后一定能化为可分离变量，且最后千万别把括号展开漏乘 C！'
+      },
+      {
+        stage: 4, name: '综合·几何应用自己列方程', diff: 4,
+        delta: '对比上一题：不直接给方程，只给一句中文描述，先翻译成微分方程再解！',
+        q: '一条曲线过点 (0, 2)，且曲线上任意一点处的切线斜率都等于该点纵坐标的 3 倍，求该曲线方程：',
+        opts: ['y = 2e^(3x)', 'y = 3e^(2x)', 'y = 6x + 2', 'y = e^(3x) + 1'], ans: 0,
+        hints: ['把中文翻译成数学符号：“切线斜率” = y\'，“纵坐标的 3 倍” = 3y！', '“过点 (0, 2)” = 初始条件 y(0) = 2！', '解 y\' = 3y, y(0) = 2 即可！'],
+        steps: ['翻译题意列方程：y\' = 3y，且 y(0) = 2。', '通解为 y = Ce^(3x)，代入 y(0) = 2 得 C = 2。', '故曲线方程为 y = 2e^(3x)。'],
+        mindset: '思维跃迁：凡是几何应用题看到“切线斜率”，直接写 y\'；看到“过点 (x₀, y₀)”，直接写 y(x₀) = y₀！'
+      }
+    ]
+  },
+  {
+    id: 'v6b', chapter: 6, title: '二阶常系数齐次：三种特征根全打通',
+    summary: '不等实根、二重实根、缺项纯虚根，再到双初值条件锁定特解',
+    stages: [
+      {
+        stage: 1, name: '母题·两不等实根', diff: 1,
+        delta: '起点母题：特征方程十字相乘，直接写 C₁e^(r₁x) + C₂e^(r₂x)。',
+        q: '求 <span class="m">y\'\' − 3y\' + 2y = 0</span> 的通解：',
+        opts: ['y = C₁eˣ + C₂e²ˣ', 'y = C₁e⁻ˣ + C₂e⁻²ˣ', 'y = (C₁ + C₂x)eˣ', 'y = C₁cos x + C₂sin 2x'], ans: 0,
+        hints: ['特征方程：r² − 3r + 2 = 0。', '因式分解 (r − 1)(r − 2) = 0，得 r₁ = 1, r₂ = 2。', '直接套两不等实根模板！'],
+        steps: ['特征方程 r² − 3r + 2 = 0 ⇒ r₁ = 1, r₂ = 2。', '通解：y = C₁eˣ + C₂e²ˣ。'],
+        mindset: '二阶常系数齐次方程就是解一元二次方程！'
+      },
+      {
+        stage: 2, name: '换皮·完全平方重根', diff: 2,
+        delta: '对比上一题：特征方程变成完全平方式 (r−3)² = 0，重根必须给 C₂ 补乘一个 x！',
+        q: '求 <span class="m">y\'\' − 6y\' + 9y = 0</span> 的通解：',
+        opts: ['y = C₁e³ˣ + C₂e³ˣ', 'y = (C₁ + C₂x)e³ˣ', 'y = (C₁ + C₂x)e⁻³ˣ', 'y = C₁e³ˣ + C₂e⁻³ˣ'], ans: 1,
+        hints: ['特征方程 r² − 6r + 9 = 0，即 (r − 3)² = 0。', '二重实根 r₁ = r₂ = 3。', '重根模板：(C₁ + C₂x)e^(rx)！'],
+        steps: ['特征方程 (r − 3)² = 0 ⇒ 重根 r₁ = r₂ = 3。', '通解：y = (C₁ + C₂x)e³ˣ。'],
+        mindset: '二阶方程通解必须包含两个线性无关的解，重根时乘上 x 就能打破重复！'
+      },
+      {
+        stage: 3, name: '陷阱·缺 y\' 项纯虚根', diff: 3,
+        delta: '对比上一题：方程里没有 y\'，容易手滑把 r²+4=0 当成 r=±2！注意是加号，解出纯虚根 ±2i！',
+        q: '求 <span class="m">y\'\' + 4y = 0</span> 的通解：',
+        opts: ['y = C₁e²ˣ + C₂e⁻²ˣ', 'y = C₁ cos 2x + C₂ sin 2x', 'y = C₁ cos 4x + C₂ sin 4x', 'y = e²ˣ(C₁cos x + C₂sin x)'], ans: 1,
+        hints: ['特征方程 r² + 4 = 0 ⇒ r² = −4！', '开方得纯虚根 r = 0 ± 2i（实部 α = 0，虚部 β = 2）。', '套复根模板 e^(0·x)(C₁cos 2x + C₂sin 2x)，因为 e⁰ = 1，前面消失！'],
+        steps: ['特征方程 r² + 4 = 0 ⇒ r = ±2i（α = 0, β = 2）。', '通解：y = C₁ cos 2x + C₂ sin 2x（简谐振动方程！）。'],
+        mindset: '思维跃迁：对比记住这对双胞胎——y\'\' − k²y = 0 出指数 e^(±kx)；y\'\' + k²y = 0 出三角 cos kx, sin kx！'
+      },
+      {
+        stage: 4, name: '综合·双初值条件定特解', diff: 4,
+        delta: '对比上一题：通解有两个常数 C₁, C₂，所以题目给了 y(0) 和 y\'(0) 两个条件列方程组！',
+        q: '求 <span class="m">y\'\' − y = 0</span> 满足 <span class="m">y(0) = 2, y\'(0) = 0</span> 的特解：',
+        opts: ['y = 2eˣ', 'y = eˣ + e⁻ˣ', 'y = 2 cos x', 'y = eˣ − e⁻ˣ'], ans: 1,
+        hints: ['先求通解：r² − 1 = 0 ⇒ r = ±1 ⇒ y = C₁eˣ + C₂e⁻ˣ。', '再求导得 y\' = C₁eˣ − C₂e⁻ˣ。', '代入 x = 0 列方程组：C₁ + C₂ = 2 且 C₁ − C₂ = 0！'],
+        steps: ['通解 y = C₁eˣ + C₂e⁻ˣ，求导得 y\' = C₁eˣ − C₂e⁻ˣ。', '由 y(0)=2 得 C₁ + C₂ = 2；由 y\'(0)=0 得 C₁ − C₂ = 0。', '解得 C₁ = 1, C₂ = 1，特解为 y = eˣ + e⁻ˣ。'],
+        mindset: '思维跃迁：二阶特解就两步：先写通解并求一次导 → 分别代入 y(0) 和 y\'(0) 解二元一次方程组！'
+      }
+    ]
+  }
+];
+
+/* ========= Render Variation Studio ========= */
+GS.varState = {
+  filterCh: 0,
+  chainId: 'v1a',
+  stageIdx: 0,
+  revealedHints: 0,
+  selectedOpt: null
+};
+
+GS.renderVariationsView = function (container, opts) {
+  if (opts && opts.chapter) {
+    GS.varState.filterCh = opts.chapter;
+    const first = GS.VARIATION_CHAINS.find((c) => c.chapter === opts.chapter);
+    if (first) {
+      GS.varState.chainId = first.id;
+      GS.varState.stageIdx = 0;
+      GS.varState.revealedHints = 0;
+      GS.varState.selectedOpt = null;
+    }
+  }
+
+  const filtered = GS.varState.filterCh === 0
+    ? GS.VARIATION_CHAINS
+    : GS.VARIATION_CHAINS.filter((c) => c.chapter === GS.varState.filterCh);
+
+  if (!filtered.some((c) => c.id === GS.varState.chainId) && filtered.length) {
+    GS.varState.chainId = filtered[0].id;
+    GS.varState.stageIdx = 0;
+    GS.varState.revealedHints = 0;
+    GS.varState.selectedOpt = null;
+  }
+
+  const chain = GS.VARIATION_CHAINS.find((c) => c.id === GS.varState.chainId) || GS.VARIATION_CHAINS[0];
+  const st = chain.stages[GS.varState.stageIdx];
+  const mastered = GS.Analytics.getMasteredVariations();
+  const stageKey = `${chain.id}_${st.stage}`;
+  const diffLabel = ['', 'L1 零基础保底', 'L2 课本常规', 'L3 期末变型', 'L4 思维压轴'][st.diff];
+
+  const chFilters = [
+    `<button class="seg-btn ${GS.varState.filterCh === 0 ? 'active' : ''}" data-vch="0">全部 12 组</button>`,
+    ...GS.CHAPTERS.map((c) => `<button class="seg-btn ${GS.varState.filterCh === c.id ? 'active' : ''}" data-vch="${c.id}">第${c.id}章</button>`)
+  ].join('');
+
+  const listHtml = filtered.map((c) => {
+    const doneCnt = c.stages.filter((s) => mastered.includes(`${c.id}_${s.stage}`)).length;
+    return `
+      <button class="var-item ${c.id === chain.id ? 'active' : ''}" data-cid="${c.id}">
+        <div class="var-item-top">
+          <span>第 ${c.chapter} 章</span>
+          <span style="color:${doneCnt === 4 ? 'var(--success)' : 'var(--muted)'};font-weight:700">${doneCnt}/4 阶已通</span>
+        </div>
+        <div class="var-item-title">${c.title}</div>
+      </button>
+    `;
+  }).join('');
+
+  const stepperHtml = chain.stages.map((s, idx) => {
+    const isDone = mastered.includes(`${chain.id}_${s.stage}`);
+    return `
+      <button class="stage-btn ${idx === GS.varState.stageIdx ? 'active' : ''} ${isDone ? 'done' : ''}" data-sidx="${idx}">
+        第 ${s.stage} 阶 ${isDone ? '✓' : ''}
+        <small>${s.name.split('·')[1] || s.name}</small>
+      </button>
+    `;
+  }).join('');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const optsHtml = st.opts.map((o, idx) => {
+    let cls = '';
+    if (GS.varState.selectedOpt !== null) {
+      if (idx === st.ans) cls = 'correct';
+      else if (idx === GS.varState.selectedOpt) cls = 'wrong';
+    }
+    return `<button class="opt-btn ${cls}" data-opt="${idx}" ${GS.varState.selectedOpt !== null ? 'disabled' : ''}>
+      <span class="opt-letter">${letters[idx]}</span><span>${o}</span>
+    </button>`;
+  }).join('');
+
+  const hintsHtml = st.hints.slice(0, GS.varState.revealedHints).map((h, i) => `
+    <div class="hint-card"><strong>💡 第 ${i + 1} 级提示：</strong>${h}</div>
+  `).join('');
+
+  const solHtml = GS.varState.selectedOpt !== null ? `
+    <div class="solution-panel">
+      <div class="sol-verdict ${GS.varState.selectedOpt === st.ans ? 'ok' : 'no'}">
+        ${GS.varState.selectedOpt === st.ans ? '✅ 回答正确！这一阶思维拿下了！' : '❌ 差一点！看下面逐行拆解，下次绝对不掉坑：'}
+      </div>
+      ${st.steps.map((s, i) => `<div class="step-row"><span class="step-badge">第 ${i + 1} 步</span>${s}</div>`).join('')}
+      <div class="mindset-box"><strong>🧠 思维跃迁点：</strong>${st.mindset}</div>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+        <button class="btn" id="var-save-wrong">📌 收入错题本复习</button>
+        <div style="display:flex;gap:8px;">
+          ${GS.varState.stageIdx < 3
+            ? `<button class="btn btn-primary" id="var-next-stage">下一阶变型：${chain.stages[GS.varState.stageIdx + 1].name} →</button>`
+            : `<button class="btn btn-accent" id="var-next-chain">🎉 本组已通关！练下一组母题 →</button>`}
+        </div>
+      </div>
+    </div>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="filter-bar">
+      <span class="filter-label">🧠 48 道递进思维题 · 按章筛选：</span>
+      <div class="filter-group">${chFilters}</div>
+    </div>
+    <div class="var-layout">
+      <div class="var-list">${listHtml}</div>
+      <div class="q-arena">
+        <div class="q-meta">
+          <div>
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:2px;">第 ${chain.chapter} 章 · ${chain.title}</div>
+            <div class="q-tags">
+              <span class="diff-tag diff-${st.diff}">${diffLabel}</span>
+              <span class="type-tag">${st.name}</span>
+            </div>
+          </div>
+          <button class="btn" id="var-master-btn">${mastered.includes(stageKey) ? '✅ 已标记吃透' : '☆ 标记已吃透'}</button>
+        </div>
+
+        <div class="stage-stepper">${stepperHtml}</div>
+
+        <div class="delta-banner"><strong>🔍 对比上一阶·哪里变了：</strong>${st.delta}</div>
+
+        <div class="q-prompt">${st.q}</div>
+        <div class="opt-grid">${optsHtml}</div>
+
+        <div class="hints-zone">
+          <div class="hint-controls">
+            ${GS.varState.revealedHints < 3
+              ? `<button class="btn" id="var-hint-btn">💡 卡壳了？解锁第 ${GS.varState.revealedHints + 1} / 3 级提示</button>`
+              : `<span style="font-size:13px;color:var(--muted)">已解锁全部 3 级提示</span>`}
+            ${GS.varState.selectedOpt === null ? `<button class="btn" id="var-giveup-btn">👁️ 直接看完整步骤</button>` : ''}
+          </div>
+          ${hintsHtml}
+        </div>
+
+        ${solHtml}
+      </div>
+    </div>
+  `;
+
+  // Bind events
+  container.querySelectorAll('[data-vch]').forEach((b) => {
+    b.addEventListener('click', () => {
+      GS.varState.filterCh = parseInt(b.dataset.vch, 10);
+      GS.renderVariationsView(container);
+    });
+  });
+
+  container.querySelectorAll('[data-cid]').forEach((b) => {
+    b.addEventListener('click', () => {
+      GS.varState.chainId = b.dataset.cid;
+      GS.varState.stageIdx = 0;
+      GS.varState.revealedHints = 0;
+      GS.varState.selectedOpt = null;
+      GS.renderVariationsView(container);
+    });
+  });
+
+  container.querySelectorAll('[data-sidx]').forEach((b) => {
+    b.addEventListener('click', () => {
+      GS.varState.stageIdx = parseInt(b.dataset.sidx, 10);
+      GS.varState.revealedHints = 0;
+      GS.varState.selectedOpt = null;
+      GS.renderVariationsView(container);
+    });
+  });
+
+  const hintBtn = container.querySelector('#var-hint-btn');
+  if (hintBtn) {
+    hintBtn.addEventListener('click', () => {
+      GS.varState.revealedHints = Math.min(3, GS.varState.revealedHints + 1);
+      GS.renderVariationsView(container);
+    });
+  }
+
+  const giveupBtn = container.querySelector('#var-giveup-btn');
+  if (giveupBtn) {
+    giveupBtn.addEventListener('click', () => {
+      GS.varState.selectedOpt = -1;
+      GS.Analytics.recordAttempt(chain.chapter, st.diff, false);
+      GS.Analytics.addWrongQuestion({
+        id: stageKey,
+        chapter: chain.chapter,
+        difficulty: st.diff,
+        typeTag: `一题多变·${st.name}`,
+        questionHtml: st.q,
+        options: st.opts,
+        answerIndex: st.ans,
+        hints: st.hints,
+        steps: st.steps,
+        mindset: st.mindset
+      });
+      GS.renderVariationsView(container);
+    });
+  }
+
+  container.querySelectorAll('[data-opt]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const idx = parseInt(b.dataset.opt, 10);
+      GS.varState.selectedOpt = idx;
+      const isRight = idx === st.ans;
+      GS.Analytics.recordAttempt(chain.chapter, st.diff, isRight);
+      if (isRight) {
+        GS.Analytics.toggleMasteredVariation(stageKey, true);
+      } else {
+        GS.Analytics.addWrongQuestion({
+          id: stageKey,
+          chapter: chain.chapter,
+          difficulty: st.diff,
+          typeTag: `一题多变·${st.name}`,
+          questionHtml: st.q,
+          options: st.opts,
+          answerIndex: st.ans,
+          hints: st.hints,
+          steps: st.steps,
+          mindset: st.mindset
+        });
+        GS.showToast('已自动收入错题本，待会可以去专项复刷！');
+      }
+      GS.renderVariationsView(container);
+    });
+  });
+
+  const masterBtn = container.querySelector('#var-master-btn');
+  masterBtn.addEventListener('click', () => {
+    GS.Analytics.toggleMasteredVariation(stageKey);
+    GS.renderVariationsView(container);
+  });
+
+  const saveWrongBtn = container.querySelector('#var-save-wrong');
+  if (saveWrongBtn) {
+    saveWrongBtn.addEventListener('click', () => {
+      GS.Analytics.addWrongQuestion({
+        id: stageKey,
+        chapter: chain.chapter,
+        difficulty: st.diff,
+        typeTag: `一题多变·${st.name}`,
+        questionHtml: st.q,
+        options: st.opts,
+        answerIndex: st.ans,
+        hints: st.hints,
+        steps: st.steps,
+        mindset: st.mindset
+      });
+      GS.showToast('已收藏到错题本！');
+    });
+  }
+
+  const nextStageBtn = container.querySelector('#var-next-stage');
+  if (nextStageBtn) {
+    nextStageBtn.addEventListener('click', () => {
+      GS.varState.stageIdx += 1;
+      GS.varState.revealedHints = 0;
+      GS.varState.selectedOpt = null;
+      GS.renderVariationsView(container);
+    });
+  }
+
+  const nextChainBtn = container.querySelector('#var-next-chain');
+  if (nextChainBtn) {
+    nextChainBtn.addEventListener('click', () => {
+      const idx = GS.VARIATION_CHAINS.findIndex((c) => c.id === chain.id);
+      const next = GS.VARIATION_CHAINS[(idx + 1) % GS.VARIATION_CHAINS.length];
+      GS.varState.filterCh = 0;
+      GS.varState.chainId = next.id;
+      GS.varState.stageIdx = 0;
+      GS.varState.revealedHints = 0;
+      GS.varState.selectedOpt = null;
+      GS.renderVariationsView(container);
+    });
+  }
+};
+
+
+window.GS = window.GS || {};
+
+/* ========= Math Helpers ========= */
+function gcd(a, b) {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  while (b) { const t = b; b = a % b; a = t; }
+  return a || 1;
+}
+
+function fmtFrac(n, d) {
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) return '0';
+  const g = gcd(n, d);
+  n /= g; d /= g;
+  return d === 1 ? String(n) : `${n}/${d}`;
+}
+
+function fmtSigned(n) {
+  return n >= 0 ? `+ ${n}` : `− ${Math.abs(n)}`;
+}
+
+function fmtCoeff(n, varStr, isFirst) {
+  if (n === 0) return '';
+  const abs = Math.abs(n);
+  const coeff = abs === 1 && varStr ? '' : String(abs);
+  if (isFirst) return (n < 0 ? '−' : '') + coeff + varStr;
+  return (n < 0 ? ' − ' : ' + ') + coeff + varStr;
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function makeChoices(correct, distractors) {
+  const uniq = [correct];
+  for (const d of distractors) {
+    if (d !== undefined && d !== null && !uniq.includes(d)) uniq.push(d);
+    if (uniq.length === 4) break;
+  }
+  let guard = 1;
+  while (uniq.length < 4) {
+    const fb = `${correct} + ${guard++}`;
+    if (!uniq.includes(fb)) uniq.push(fb);
+  }
+  // Fisher-Yates shuffle
+  const arr = uniq.map((text, i) => ({ text, ok: i === 0 }));
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return {
+    options: arr.map((x) => x.text),
+    answerIndex: arr.findIndex((x) => x.ok)
+  };
+}
+
+function fracHtml(num, den) {
+  return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+function limHtml(sub) {
+  return `<span class="lim"><span class="op">lim</span><span class="sub">${sub}</span></span>`;
+}
+function intHtml(low, high) {
+  if (low === undefined) return `<span class="intg"><span class="sym">∫</span></span>`;
+  return `<span class="intg"><span class="sym">∫</span><span class="bounds"><span>${high}</span><span>${low}</span></span></span>`;
+}
+
+/* ========= 31 Parameterized Generators (Chapters 1..6, Difficulties L1..L4) ========= */
+GS.GENERATORS = [
+  /* -------- CHAPTER 1 -------- */
+  {
+    id: 'c1_l1_leading', chapter: 1, difficulty: 1, typeTag: '抓大头法 (∞/∞)',
+    gen() {
+      const a = randInt(2, 9), d = randInt(2, 8);
+      const n = pick([2, 3, 4]), b = randInt(1, 7), c = randInt(1, 9), e = randInt(1, 7), f = randInt(1, 9);
+      const ans = fmtFrac(a, d);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(d, a), fmtFrac(b, e), '0', '∞', fmtFrac(a + 1, d)]);
+      return {
+        questionHtml: `求极限：${limHtml('x→∞')}${fracHtml(`${a}<span class="m">x</span><sup>${n}</sup> + ${b}<span class="m">x</span> − ${c}`, `${d}<span class="m">x</span><sup>${n}</sup> − ${e}<span class="m">x</span> + ${f}`)}`,
+        options, answerIndex,
+        hints: [
+          '当 x → ∞ 时，分子分母都趋于无穷大（∞/∞ 型）。',
+          `观察最高次项：分子和分母最高次都是 x^${n}。`,
+          `分子分母同除以 x^${n} 后，只剩最高次项系数之比 ${a}/${d}！`
+        ],
+        steps: [
+          `分子分母同除以最高次项 x^${n}，所有含 1/x、1/x^${n} 的项在 x → ∞ 时均趋于 0。`,
+          `剩余最高次项系数之比 = ${a} / ${d} = ${ans}。`
+        ],
+        mindset: '∞/∞ 型多项式之比速记：同次比老大系数；分子次高为 ∞；分母次高为 0。'
+      };
+    }
+  },
+  {
+    id: 'c1_l2_factor', chapter: 1, difficulty: 2, typeTag: '消零因子 (0/0)',
+    gen() {
+      const a = randInt(2, 5), b = randInt(1, 5);
+      const mid = b - a, prod = a * b;
+      const ans = fmtFrac(2 * a, a + b);
+      const midStr = mid === 0 ? '' : (mid > 0 ? ` + ${mid === 1 ? '' : mid}<span class="m">x</span>` : ` − ${Math.abs(mid) === 1 ? '' : Math.abs(mid)}<span class="m">x</span>`);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(a, a + b), fmtFrac(2 * a, Math.abs(a - b) || 1), '0', fmtFrac(a + b, 2 * a)]);
+      return {
+        questionHtml: `求极限：${limHtml(`x→${a}`)}${fracHtml(`<span class="m">x</span><sup>2</sup> − ${a * a}`, `<span class="m">x</span><sup>2</sup>${midStr} − ${prod}`)}`,
+        options, answerIndex,
+        hints: [
+          `把 x = ${a} 代入试算，分子分母都是 0（0/0 型），说明上下都藏着因子 (x − ${a})。`,
+          `分子用平方差分解为 (x − ${a})(x + ${a})，分母分解为 (x − ${a})(x + ${b})。`,
+          `约掉 (x − ${a}) 后，直接把 x = ${a} 代入 (x + ${a}) / (x + ${b})！`
+        ],
+        steps: [
+          `因式分解：分子 = (x − ${a})(x + ${a})，分母 = (x − ${a})(x + ${b})。`,
+          `因为 x → ${a} 且 x ≠ ${a}，约去公因子 (x − ${a}) 得 lim (x + ${a}) / (x + ${b})。`,
+          `代入 x = ${a}：(${a} + ${a}) / (${a} + ${b}) = ${2 * a}/${a + b} = ${ans}。`
+        ],
+        mindset: '见到 x → a 的多项式 0/0 型，一定能提出公因式 (x − a)，约掉它就海阔天空！'
+      };
+    }
+  },
+  {
+    id: 'c1_l2_equiv', chapter: 1, difficulty: 2, typeTag: '等价无穷小替换',
+    gen() {
+      const a = randInt(2, 7), b = randInt(2, 7);
+      const pool = [
+        (k) => `sin(${k}<span class="m">x</span>)`,
+        (k) => `tan(${k}<span class="m">x</span>)`,
+        (k) => `<span class="m">e</span><sup>${k}<span class="m">x</span></sup> − 1`,
+        (k) => `ln(1 + ${k}<span class="m">x</span>)`,
+        (k) => `arcsin(${k}<span class="m">x</span>)`
+      ];
+      const i1 = randInt(0, pool.length - 1);
+      let i2 = randInt(0, pool.length - 1);
+      if (i2 === i1) i2 = (i1 + 1) % pool.length;
+      const ans = fmtFrac(a, b);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(b, a), '1', fmtFrac(a * b, 1), '0', fmtFrac(a + 1, b)]);
+      return {
+        questionHtml: `求极限：${limHtml('x→0')}${fracHtml(pool[i1](a), pool[i2](b))}`,
+        options, answerIndex,
+        hints: [
+          'x → 0 时为 0/0 型，且是纯粹的除法，可以大胆使用等价无穷小替换！',
+          `把 ${a}x 和 ${b}x 分别看作整体框框，分子 ~ ${a}x，分母 ~ ${b}x。`,
+          `约去 x 后直接得 ${a}/${b}！`
+        ],
+        steps: [
+          `当 x → 0 时，分子 ~ ${a}x，分母 ~ ${b}x。`,
+          `原式 = lim (${a}x / ${b}x) = ${ans}。`
+        ],
+        mindset: '在 x → 0 的纯乘除极限里，sin、tan、arcsin、arctan、e^□−1、ln(1+□) 全都可以直接脱衣变成 □！'
+      };
+    }
+  },
+  {
+    id: 'c1_l3_cos', chapter: 1, difficulty: 3, typeTag: '二阶等价无穷小',
+    gen() {
+      const a = randInt(2, 6), b = randInt(1, 5);
+      const ans = fmtFrac(a * a, 2 * b);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(a, 2 * b), fmtFrac(a * a, b), fmtFrac(a, b), fmtFrac(2 * b, a * a)]);
+      return {
+        questionHtml: `求极限：${limHtml('x→0')}${fracHtml(`1 − cos(${a}<span class="m">x</span>)`, `${b === 1 ? '' : b}<span class="m">x</span><sup>2</sup>`)}`,
+        options, answerIndex,
+        hints: [
+          '记住核心二阶等价无穷小：当 □ → 0 时，1 − cos(□) ~ ½ · □²！',
+          `这里框框 □ = ${a}x，所以 □² = (${a}x)² = ${a * a}x²（别忘了把系数 ${a} 也平方！）。`,
+          `分子换成 ½ · ${a * a}x²，再除以分母 ${b}x²！`
+        ],
+        steps: [
+          `当 x → 0 时，1 − cos(${a}x) ~ ½(${a}x)² = (${a * a}/2) x²。`,
+          `原式 = lim [ (${a * a}/2) x² / (${b}x²) ] = ${a * a} / ${2 * b} = ${ans}。`
+        ],
+        mindset: '90% 的失误在于把 1−cos(ax) 误写成 ½ax²，切记框框整体平方：½(ax)² = ½a²x²！'
+      };
+    }
+  },
+  {
+    id: 'c1_l4_e', chapter: 1, difficulty: 4, typeTag: '1^∞ 第二重要极限变型',
+    gen() {
+      const mode = pick(['inf', 'zero']);
+      const a = pick([-3, -2, 2, 3, 4]), b = randInt(2, 4);
+      const p = a * b;
+      const ans = `e^(${p})`;
+      const { options, answerIndex } = makeChoices(ans, [`e^(${-p})`, `e^(${a + b})`, `e^(${a})`, '1']);
+      const q = mode === 'inf'
+        ? `求极限：${limHtml('x→∞')}(1 ${a > 0 ? '+' : '−'} ${fracHtml(Math.abs(a), '<span class="m">x</span>')})<sup>${b}<span class="m">x</span></sup>`
+        : `求极限：${limHtml('x→0')}(1 ${a > 0 ? '+' : '−'} ${Math.abs(a)}<span class="m">x</span>)<sup>${b}/<span class="m">x</span></sup>`;
+      const tail = mode === 'inf' ? `(${a}/x)` : `(${a}x)`;
+      const exp = mode === 'inf' ? `(${b}x)` : `(${b}/x)`;
+      return {
+        questionHtml: q,
+        options, answerIndex,
+        hints: [
+          '先判断类型：底数 → 1，指数 → ∞，标准 1^∞ 型！',
+          '套 1^∞ 万能公式：原极限 = e^{ lim [ (底数 − 1) × 指数 ] }。',
+          `计算指数部分：${tail} × ${exp} = ${p}（别丢负号！）。`
+        ],
+        steps: [
+          '确认为 1^∞ 型，使用万能公式原式 = e^{ lim [(底数 − 1) × 指数] }。',
+          `计算指数极限：lim ${tail} · ${exp} = ${p}。`,
+          `故最终结果为 e^(${p})。`
+        ],
+        mindset: '无论 x→∞ 还是 x→0，只要底数→1、指数→∞，统统用 e^{lim[(底数−1)×指数]} 一步到位！'
+      };
+    }
+  },
+
+  /* -------- CHAPTER 2 (6 generators — deep focus on Derivatives & Differentials) -------- */
+  {
+    id: 'c2_l1_poly_diff', chapter: 2, difficulty: 1, typeTag: '基础多项式求微分',
+    gen() {
+      const a = randInt(2, 5), n = randInt(3, 5), b = randInt(2, 6), c = randInt(1, 9);
+      const d1 = a * n;
+      const ans = `(${d1}x^${n - 1} + ${b}) dx`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `${d1}x^${n - 1} + ${b}`,
+        `(${a}x^${n - 1} + ${b}) dx`,
+        `(${d1}x^${n - 1} + ${b} + ${c}) dx`
+      ]);
+      return {
+        questionHtml: `已知 <span class="m">y</span> = ${a}<span class="m">x</span><sup>${n}</sup> + ${b}<span class="m">x</span> + ${c}，求微分 <span class="m">dy</span>：`,
+        options, answerIndex,
+        hints: [
+          '微分公式：dy = y\' · dx（先求导，再整体加括号乘 dx）。',
+          `逐项求导：(${a}x^${n})\' = ${d1}x^${n - 1}，(${b}x)\' = ${b}，常数 ${c} 的导数为 0。`,
+          '检查选项里有没有漏写最后的 dx！'
+        ],
+        steps: [
+          `先求导数：y' = ${a}·${n}x^${n - 1} + ${b} + 0 = ${d1}x^${n - 1} + ${b}。`,
+          `乘以 dx 得微分：dy = (${d1}x^${n - 1} + ${b}) dx。`
+        ],
+        mindset: '求导数没有 dx，求微分必须有 dx！常数项求导直接变 0。'
+      };
+    }
+  },
+  {
+    id: 'c2_l1_elem_diff', chapter: 2, difficulty: 1, typeTag: '初等函数求微分',
+    gen() {
+      const a = randInt(2, 6), b = randInt(2, 6);
+      const variant = pick(['sin_exp', 'cos_ln']);
+      if (variant === 'sin_exp') {
+        const ans = `(${a}cos x + ${b}eˣ) dx`;
+        const { options, answerIndex } = makeChoices(ans, [
+          `(-${a}cos x + ${b}eˣ) dx`,
+          `${a}cos x + ${b}eˣ`,
+          `(${a}sin x + ${b}eˣ) dx`
+        ]);
+        return {
+          questionHtml: `已知 <span class="m">y</span> = ${a} sin <span class="m">x</span> + ${b}<span class="m">e<sup>x</sup></span>，求微分 <span class="m">dy</span>：`,
+          options, answerIndex,
+          hints: ['(sin x)\' = cos x，(eˣ)\' = eˣ。', `导数 y' = ${a}cos x + ${b}eˣ。`, '加括号乘 dx！'],
+          steps: [`求导：y' = ${a}cos x + ${b}eˣ。`, `写微分：dy = (${a}cos x + ${b}eˣ) dx。`],
+          mindset: '记住正负号口诀：sin 求导得正 cos，cos 求导得负 sin！'
+        };
+      }
+      const ans = `(−${a}sin x + ${b}/x) dx`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `(${a}sin x + ${b}/x) dx`,
+        `−${a}sin x + ${b}/x`,
+        `(−${a}sin x + ${b}ln x) dx`
+      ]);
+      return {
+        questionHtml: `已知 <span class="m">y</span> = ${a} cos <span class="m">x</span> + ${b} ln <span class="m">x</span>，求微分 <span class="m">dy</span>：`,
+        options, answerIndex,
+        hints: ['(cos x)\' = −sin x（带负号！），(ln x)\' = 1/x。', `导数 y' = −${a}sin x + ${b}/x。`, '整体加括号乘 dx！'],
+        steps: [`求导：y' = −${a}sin x + ${b}/x。`, `写微分：dy = (−${a}sin x + ${b}/x) dx。`],
+        mindset: 'cos x 求导带负号、ln x 求导变 1/x，是微分计算里最基础的肌肉记忆。'
+      };
+    }
+  },
+  {
+    id: 'c2_l2_chain_diff', chapter: 2, difficulty: 2, typeTag: '剥洋葱复合求微分',
+    gen() {
+      const a = randInt(2, 6), b = randInt(1, 7);
+      const kind = pick(['ln', 'exp', 'sin']);
+      if (kind === 'ln') {
+        const ans = `[${a}/(${a}x+${b})] dx`;
+        const { options, answerIndex } = makeChoices(ans, [`[1/(${a}x+${b})] dx`, `${a}/(${a}x+${b})`, `[${b}/(${a}x+${b})] dx`]);
+        return {
+          questionHtml: `已知 <span class="m">y</span> = ln(${a}<span class="m">x</span> + ${b})，求微分 <span class="m">dy</span>：`,
+          options, answerIndex,
+          hints: ['复合了两层：外层 ln(□)，内层 ' + a + 'x + ' + b + '。', `外层求导得 1/(${a}x+${b})，内层求导得 ${a}。`, '相乘后再补 dx！'],
+          steps: [`链式法则：y' = [1/(${a}x+${b})] · (${a}x+${b})' = ${a}/(${a}x+${b})。`, `微分：dy = [${a}/(${a}x+${b})] dx。`],
+          mindset: '链式法则就像剥洋葱，剥完外层 ln，绝不能忘乘内层的系数 ' + a + '！'
+        };
+      }
+      if (kind === 'exp') {
+        const ans = `${a}e^(${a}x+${b}) dx`;
+        const { options, answerIndex } = makeChoices(ans, [`e^(${a}x+${b}) dx`, `${a}e^(${a}x+${b})`, `(${a}x+${b})e^(${a}x+${b}) dx`]);
+        return {
+          questionHtml: `已知 <span class="m">y</span> = <span class="m">e</span><sup>${a}<span class="m">x</span>+${b}</sup>，求微分 <span class="m">dy</span>：`,
+          options, answerIndex,
+          hints: [`外层 e^□ 求导还是 e^□，内层 (${a}x+${b})' = ${a}。`, `导数 y' = ${a}e^(${a}x+${b})。`, '乘上 dx 得微分！'],
+          steps: [`y' = e^(${a}x+${b}) · (${a}x+${b})' = ${a}e^(${a}x+${b})。`, `dy = ${a}e^(${a}x+${b}) dx。`],
+          mindset: '指数函数 e^(ax+b) 求导，照抄一遍自己，再把指数的导数 a 拉到前面乘！'
+        };
+      }
+      const ans = `${a}cos(${a}x+${b}) dx`;
+      const { options, answerIndex } = makeChoices(ans, [`cos(${a}x+${b}) dx`, `−${a}cos(${a}x+${b}) dx`, `${a}cos(${a}x+${b})`]);
+      return {
+        questionHtml: `已知 <span class="m">y</span> = sin(${a}<span class="m">x</span> + ${b})，求微分 <span class="m">dy</span>：`,
+        options, answerIndex,
+        hints: ['外层 sin(□) 求导得 cos(□)。', `内层 (${a}x+${b})' = ${a}。`, '相乘并补 dx！'],
+        steps: [`y' = cos(${a}x+${b}) · ${a} = ${a}cos(${a}x+${b})。`, `dy = ${a}cos(${a}x+${b}) dx。`],
+        mindset: '记住：微分形式不变性 d(sin u) = cos u · du，直接写 cos(ax+b)·d(ax+b) = a cos(ax+b)dx 更快！'
+      };
+    }
+  },
+  {
+    id: 'c2_l2_prod_deriv', chapter: 2, difficulty: 2, typeTag: '乘法求导法则',
+    gen() {
+      const a = randInt(2, 5);
+      const ans = `(1 + ${a}x)e^(${a}x)`;
+      const { options, answerIndex } = makeChoices(ans, [`${a}e^(${a}x)`, `(1 + x)e^(${a}x)`, `(${a} + x)e^(${a}x)`]);
+      return {
+        questionHtml: `已知 <span class="m">y = x e</span><sup>${a}<span class="m">x</span></sup>，求导数 <span class="m">y'</span>：`,
+        options, answerIndex,
+        hints: [
+          '两个含 x 的式子相乘，用乘法法则 (uv)\' = u\'v + uv\'！',
+          `前导后不导：1·e^(${a}x)；前不导后导：x · ${a}e^(${a}x)。`,
+          `提取公因式 e^(${a}x) 合并括号！`
+        ],
+        steps: [
+          `y' = (x)' e^(${a}x) + x (e^(${a}x))' = 1·e^(${a}x) + x·${a}e^(${a}x)。`,
+          `提公因式得 y' = (1 + ${a}x)e^(${a}x)。`
+        ],
+        mindset: '乘积求导后如果有公因式 e^(ax)，一定要提出来，后面学极值判断正负超级方便！'
+      };
+    }
+  },
+  {
+    id: 'c2_l3_implicit', chapter: 2, difficulty: 3, typeTag: '隐函数某点导数',
+    gen() {
+      const a = randInt(1, 4), b = randInt(1, 4), x0 = randInt(1, 3), y0 = randInt(1, 3);
+      const c = a * x0 * x0 + b * y0 * y0;
+      const ans = fmtFrac(-a * x0, b * y0);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(a * x0, b * y0), fmtFrac(-b * y0, a * x0), fmtFrac(-a, b), fmtFrac(-x0, y0)]);
+      return {
+        questionHtml: `由方程 ${a === 1 ? '' : a}<span class="m">x</span><sup>2</sup> + ${b === 1 ? '' : b}<span class="m">y</span><sup>2</sup> = ${c} 确定隐函数 <span class="m">y(x)</span>，求在点 (${x0}, ${y0}) 处的导数 <span class="m">y'</span>：`,
+        options, answerIndex,
+        hints: [
+          '方程两边同时对 x 求导，遇到 y 求导别忘乘 y\'！',
+          `得到 ${2 * a}x + ${2 * b}y·y' = 0，解出 y' = −(${a}x) / (${b}y)。`,
+          `把 x = ${x0}, y = ${y0} 直接代进去约分！`
+        ],
+        steps: [
+          `两边对 x 求导：${2 * a}x + ${2 * b}y·y' = 0。`,
+          `解得 y' = −${a}x / (${b}y)。`,
+          `代入点 (${x0}, ${y0})：y' = −(${a}×${x0}) / (${b}×${y0}) = ${ans}。`
+        ],
+        mindset: '隐函数求某点切线斜率，求完导直接代数值，两行秒解！'
+      };
+    }
+  },
+  {
+    id: 'c2_l3_approx', chapter: 2, difficulty: 3, typeTag: '微分近似计算',
+    gen() {
+      const k = pick([2, 3, 4, 5]), t = pick([0.01, 0.02, 0.03]);
+      const delta = +(2 * k * t).toFixed(2);
+      const val = +(k * k + delta).toFixed(2);
+      const ans = (k + t).toFixed(2);
+      const { options, answerIndex } = makeChoices(ans, [
+        (k + delta).toFixed(2),
+        (k + t * 2).toFixed(2),
+        (k + t / 2).toFixed(3)
+      ]);
+      return {
+        questionHtml: `用微分近似估算 <span class="rad">√<span class="rad-body">${val}</span></span> 的值：`,
+        options, answerIndex,
+        hints: [
+          `构造 f(x) = √x，找最好开方的整数邻居 x₀ = ${k * k}，零头 Δx = ${delta}。`,
+          `f(${k * k}) = ${k}，导数 f'(${k * k}) = 1 / (2√${k * k}) = 1/${2 * k}。`,
+          `套公式：${k} + (1/${2 * k}) × ${delta}！`
+        ],
+        steps: [
+          `设 f(x) = √x，取 x₀ = ${k * k}，Δx = ${delta}。`,
+          `f(${k * k}) = ${k}，f'(${k * k}) = 1 / (2×${k}) = 1/${2 * k}。`,
+          `√${val} ≈ ${k} + (1/${2 * k}) × ${delta} = ${k} + ${t.toFixed(2)} = ${ans}。`
+        ],
+        mindset: '微分估算开根号速算口诀：邻居开方 + 零头 / (2 × 邻居开方)！'
+      };
+    }
+  },
+  {
+    id: 'c2_l4_layer3_diff', chapter: 2, difficulty: 4, typeTag: '三层复合微分',
+    gen() {
+      const a = randInt(2, 5), b = randInt(1, 5);
+      const ans = `[${a}e^(${a}x) / (${b}+e^(${a}x))] dx`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `[e^(${a}x) / (${b}+e^(${a}x))] dx`,
+        `[${a} / (${b}+e^(${a}x))] dx`,
+        `${a}e^(${a}x) / (${b}+e^(${a}x))`
+      ]);
+      return {
+        questionHtml: `已知 <span class="m">y</span> = ln(${b} + <span class="m">e</span><sup>${a}<span class="m">x</span></sup>)，求微分 <span class="m">dy</span>：`,
+        options, answerIndex,
+        hints: [
+          `洋葱有三层：外层 ln(□) → 中层 ${b}+e^△ → 里层 ${a}x。`,
+          `三层导数连乘：[1/(${b}+e^(${a}x))] · e^(${a}x) · ${a}。`,
+          '别忘了乘 dx！'
+        ],
+        steps: [
+          `由链式法则：y' = [1 / (${b}+e^(${a}x))] · e^(${a}x) · ${a} = ${a}e^(${a}x) / (${b}+e^(${a}x))。`,
+          `乘以 dx 得：dy = [${a}e^(${a}x) / (${b}+e^(${a}x))] dx。`
+        ],
+        mindset: '多层复合不怕长，从外往里一层写一个因子，最后统统乘起来再补 dx！'
+      };
+    }
+  },
+
+  /* -------- CHAPTER 3 -------- */
+  {
+    id: 'c3_l1_shape', chapter: 3, difficulty: 1, typeTag: '一二阶导数看图形',
+    gen() {
+      const combos = [
+        { s1: '>', s2: '>', ans: '单调上升，且向下凹（碗口朝上 ∪）', exp: 'f\'>0 上升，f\'\'>0 凹（碗朝上）' },
+        { s1: '>', s2: '<', ans: '单调上升，且向上凸（碗口朝下 ∩）', exp: 'f\'>0 上升，f\'\'<0 凸（碗朝下）' },
+        { s1: '<', s2: '>', ans: '单调下降，且向下凹（碗口朝上 ∪）', exp: 'f\'<0 下降，f\'\'>0 凹（碗朝上）' },
+        { s1: '<', s2: '<', ans: '单调下降，且向上凸（碗口朝下 ∩）', exp: 'f\'<0 下降，f\'\'<0 凸（碗朝下）' }
+      ];
+      const item = pick(combos);
+      const { options, answerIndex } = makeChoices(item.ans, combos.filter((x) => x !== item).map((x) => x.ans));
+      return {
+        questionHtml: `若函数在某区间内满足 <span class="m">f'(x) ${item.s1} 0</span> 且 <span class="m">f''(x) ${item.s2} 0</span>，则曲线在该区间的形态是：`,
+        options, answerIndex,
+        hints: [
+          '一阶导 f\'(x) 决定上升还是下降（>0 升，<0 降）。',
+          '二阶导 f\'\'(x) 决定碗口朝向（>0 微笑碗朝上叫凹，<0 哭脸碗朝下叫凸）。',
+          '把两条结论组合起来选！'
+        ],
+        steps: [`根据导数几何意义：${item.exp}。`],
+        mindset: '口诀：一阶看升降，二阶看笑哭（f\'\'>0 笑脸 ∪ 凹，f\'\'<0 哭脸 ∩ 凸）！'
+      };
+    }
+  },
+  {
+    id: 'c3_l2_extrema', chapter: 3, difficulty: 2, typeTag: '三次函数求极值',
+    gen() {
+      const a = pick([1, 2, 3]), c = randInt(-3, 5);
+      const minVal = c - 4 * a * a * a;
+      const ans = String(minVal);
+      const { options, answerIndex } = makeChoices(ans, [String(c), String(2 * a), String(c + 4 * a * a * a), String(minVal + 2)]);
+      return {
+        questionHtml: `求函数 <span class="m">f(x) = x</span><sup>3</sup> − ${3 * a}<span class="m">x</span><sup>2</sup> ${fmtSigned(c)} 的<strong>极小值</strong>：`,
+        options, answerIndex,
+        hints: [
+          `先求一阶导：f'(x) = 3x² − ${6 * a}x = 3x(x − ${2 * a})，找出驻点 x = 0 和 x = ${2 * a}。`,
+          `判断左右增减：0 < x < ${2 * a} 时 f'<0（减），x > ${2 * a} 时 f'>0（增），所以 x = ${2 * a} 是极小值点！`,
+          `把 x = ${2 * a} 代回原函数 f(x) 算出极小值！`
+        ],
+        steps: [
+          `f'(x) = 3x(x − ${2 * a}) = 0 ⇒ 驻点 x = 0, x = ${2 * a}。`,
+          `在 x = ${2 * a} 左侧 f' < 0、右侧 f' > 0，故 x = ${2 * a} 为极小值点。`,
+          `极小值 f(${2 * a}) = (${2 * a})³ − ${3 * a}·(${2 * a})² ${fmtSigned(c)} = ${8 * a ** 3} − ${12 * a ** 3} ${fmtSigned(c)} = ${minVal}。`
+        ],
+        mindset: '求极值切记代回「原函数 f(x)」算 y 值，千万别只选了横坐标 x！'
+      };
+    }
+  },
+  {
+    id: 'c3_l3_lhopital', chapter: 3, difficulty: 3, typeTag: '洛必达二次求导',
+    gen() {
+      const a = randInt(2, 5), b = randInt(1, 4);
+      const ans = fmtFrac(a * a, 2 * b);
+      const { options, answerIndex } = makeChoices(ans, [fmtFrac(a, 2 * b), fmtFrac(a * a, b), '0', fmtFrac(a, b)]);
+      return {
+        questionHtml: `用洛必达法则求极限：${limHtml('x→0')}${fracHtml(`<span class="m">e</span><sup>${a}<span class="m">x</span></sup> − 1 − ${a}<span class="m">x</span>`, `${b === 1 ? '' : b}<span class="m">x</span><sup>2</sup>`)}`,
+        options, answerIndex,
+        hints: [
+          '0/0 型，且分子含加减不能直接换等价无穷小，用洛必达法则上下各自求导！',
+          `第 1 次洛必达得 (${a}e^(${a}x) − ${a}) / (${2 * b}x)，依然是 0/0 型！`,
+          `第 2 次洛必达得 ${a * a}e^(${a}x) / ${2 * b}，代入 x = 0！`
+        ],
+        steps: [
+          `第 1 次洛必达：lim (${a}e^(${a}x) − ${a}) / (${2 * b}x)。`,
+          `第 2 次洛必达：lim (${a * a}e^(${a}x)) / ${2 * b} = ${a * a} / ${2 * b} = ${ans}。`
+        ],
+        mindset: '记住泰勒展开直觉：e^(ax) = 1 + ax + ½a²x² + ...，减掉前两项就剩 ½a²x²，一眼秒算！'
+      };
+    }
+  },
+  {
+    id: 'c3_l3_inflection', chapter: 3, difficulty: 3, typeTag: '二阶导数求拐点',
+    gen() {
+      const a = pick([-2, -1, 1, 2, 3]), b = randInt(1, 4), c = randInt(-2, 4);
+      const yVal = -2 * a * a * a + a * b + c;
+      const ans = `(${a}, ${yVal})`;
+      const { options, answerIndex } = makeChoices(ans, [`(${-a}, ${yVal})`, `(${a}, 0)`, `(${2 * a}, ${yVal})`, `(0, ${c})`]);
+      return {
+        questionHtml: `求曲线 <span class="m">f(x) = x</span><sup>3</sup> ${fmtCoeff(-3 * a, '<span class="m">x</span><sup>2</sup>', false)} + ${b}<span class="m">x</span> ${fmtSigned(c)} 的<strong>拐点坐标</strong>：`,
+        options, answerIndex,
+        hints: [
+          '拐点看二阶导数 f\'\'(x) = 0 且左右变号！',
+          `先算 f'(x) = 3x² ${fmtCoeff(-6 * a, 'x', false)} + ${b}，再算 f''(x) = 6x ${fmtSigned(-6 * a)}。`,
+          `令 f''(x) = 0 解出横坐标 x = ${a}，再代回原函数算纵坐标 f(${a})！`
+        ],
+        steps: [
+          `f'(x) = 3x² ${fmtCoeff(-6 * a, 'x', false)} + ${b}，f''(x) = 6(x ${fmtSigned(-a)})。`,
+          `令 f''(x) = 0 得 x = ${a}，左右二阶导变号，故 x = ${a} 为拐点横坐标。`,
+          `纵坐标 f(${a}) = ${yVal}，所以拐点为 (${a}, ${yVal})。`
+        ],
+        mindset: '极值点写一个数 x，而拐点永远是一对坐标 (x, y)！'
+      };
+    }
+  },
+  {
+    id: 'c3_l4_mvt', chapter: 3, difficulty: 4, typeTag: '拉格朗日中值定理求 ξ',
+    gen() {
+      const a = randInt(1, 4), b = randInt(-3, 5), c = randInt(1, 6);
+      const p = randInt(0, 3), halfSpan = randInt(1, 4);
+      const q = p + 2 * halfSpan;
+      const xi = p + halfSpan;
+      const ans = String(xi);
+      const { options, answerIndex } = makeChoices(ans, [String(xi + 1), String(p), String(q), fmtFrac(p + q + 1, 2)]);
+      return {
+        questionHtml: `对二次函数 <span class="m">f(x)</span> = ${a === 1 ? '' : a}<span class="m">x</span><sup>2</sup> ${fmtCoeff(b, '<span class="m">x</span>', false)} + ${c} 在区间 [${p}, ${q}] 上应用拉格朗日中值定理，中值点 <span class="m">ξ</span> = ？`,
+        options, answerIndex,
+        hints: [
+          `拉格朗日中值定理：f'(ξ) = [f(${q}) − f(${p})] / (${q} − ${p})。`,
+          `先算 f'(ξ) = ${2 * a}ξ ${fmtSigned(b)}，再算右边平均变化率！`,
+          '小秘密：任何二次抛物线的拉格朗日中值点 ξ 永远精确等于区间中点 (p+q)/2！'
+        ],
+        steps: [
+          `f'(ξ) = ${2 * a}ξ ${fmtSigned(b)}。`,
+          `平均变化率 [f(${q}) − f(${p})] / (${q} − ${p}) = ${a}(${q}+${p}) ${fmtSigned(b)} = ${a * (p + q)} ${fmtSigned(b)}。`,
+          `令两边相等解得 ξ = (${p} + ${q}) / 2 = ${xi}。`
+        ],
+        mindset: '二级结论秒杀：抛物线 y = ax²+bx+c 在 [p, q] 上的拉格朗日中值点永远是区间正中点 (p+q)/2！'
+      };
+    }
+  },
+
+  /* -------- CHAPTER 4 -------- */
+  {
+    id: 'c4_l1_basic', chapter: 4, difficulty: 1, typeTag: '直接公式不定积分',
+    gen() {
+      const n = pick([2, 3, 4]), a = randInt(1, 4), b = randInt(2, 6);
+      const lead = a * (n + 1);
+      const ans = `${a === 1 ? '' : a}x^${n + 1} + ${b}ln|x| + C`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `${a === 1 ? '' : a}x^${n + 1} + ${b}ln x`,
+        `${lead}x^${n + 1} + ${b}ln|x| + C`,
+        `${a === 1 ? '' : a}x^${n + 1} − ${b}/x² + C`
+      ]);
+      return {
+        questionHtml: `计算不定积分：${intHtml()}(${lead}<span class="m">x</span><sup>${n}</sup> + ${fracHtml(b, '<span class="m">x</span>')}) <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          `拆成两项分别积分：∫ ${lead}x^${n} dx 和 ${b} ∫ (1/x) dx。`,
+          `幂函数升一次再除新次数：${lead}·x^${n + 1} / ${n + 1} = ${a === 1 ? '' : a}x^${n + 1}。`,
+          '1/x 积分必须带绝对值 ln|x|，最后绝不能漏 + C！'
+        ],
+        steps: [
+          `第一项：∫ ${lead}x^${n} dx = ${lead}/(${n + 1}) x^${n + 1} = ${a === 1 ? '' : a}x^${n + 1}。`,
+          `第二项：∫ (${b}/x) dx = ${b} ln|x|。`,
+          `合并加常数得：${ans}。`
+        ],
+        mindset: '每次做完不定积分，脑子里默查两件事：① 有没有 +C？② ln 里有没有绝对值？'
+      };
+    }
+  },
+  {
+    id: 'c4_l2_usub_lin', chapter: 4, difficulty: 2, typeTag: '凑微分·线性补系数',
+    gen() {
+      const a = randInt(2, 6), b = randInt(1, 7), k = randInt(1, 5);
+      const kind = pick(['inv', 'exp']);
+      const coef = fmtFrac(k, a);
+      const coefPrefix = coef === '1' ? '' : `(${coef})`;
+      if (kind === 'inv') {
+        const ans = `${coef === '1' ? '' : coef + ' '}ln|${a}x+${b}| + C`;
+        const { options, answerIndex } = makeChoices(ans, [
+          `${k === 1 ? '' : k + ' '}ln|${a}x+${b}| + C`,
+          `${a * k} ln|${a}x+${b}| + C`,
+          `${coef === '1' ? '' : coef + ' '}ln|${a}x+${b}|`
+        ]);
+        return {
+          questionHtml: `计算不定积分：${intHtml()}${fracHtml(k, `${a}<span class="m">x</span> + ${b}`)} <span class="m">dx</span>`,
+          options, answerIndex,
+          hints: [
+            `把 dx 凑成 d(${a}x+${b})：因为 d(${a}x+${b}) = ${a}dx，所以 dx = (1/${a}) d(${a}x+${b})。`,
+            `把系数 ${k}/${a} 提到积分号外面！`,
+            '套公式 ∫ (1/u) du = ln|u| + C。'
+          ],
+          steps: [
+            `凑微分：原式 = (${k}/${a}) ∫ [1/(${a}x+${b})] d(${a}x+${b})。`,
+            `套公式并化简系数得：${ans}。`
+          ],
+          mindset: '看到内层是 ax+b，直接照常积分，最后在前面乘一个 1/a 就搞定！'
+        };
+      }
+      const ans = `${coef === '1' ? '' : coefPrefix}e^(${a}x+${b}) + C`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `${k === 1 ? '' : k}e^(${a}x+${b}) + C`,
+        `${a * k}e^(${a}x+${b}) + C`,
+        `${coef === '1' ? '' : coefPrefix}e^(${a}x+${b})`
+      ]);
+      return {
+        questionHtml: `计算不定积分：${intHtml()}${k === 1 ? '' : k}<span class="m">e</span><sup>${a}<span class="m">x</span>+${b}</sup> <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [`dx = (1/${a}) d(${a}x+${b})。`, `系数提出为 ${coef}。`, '套 ∫ e^u du = e^u + C！'],
+        steps: [`原式 = (${k}/${a}) ∫ e^(${a}x+${b}) d(${a}x+${b}) = ${ans}。`],
+        mindset: '验算一下：对结果求导会乘出一个 a，正好把前面的 1/a 约掉！'
+      };
+    }
+  },
+  {
+    id: 'c4_l3_usub_comp', chapter: 4, difficulty: 3, typeTag: '凑微分·高次复合结构',
+    gen() {
+      const n = pick([2, 3]), k = randInt(1, 5), b = randInt(1, 6);
+      const coef = fmtFrac(k, n);
+      const cStr = coef === '1' ? '' : `${coef} `;
+      const ans = `${cStr}ln|x^${n}+${b}| + C`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `${k === 1 ? '' : k + ' '}ln|x^${n}+${b}| + C`,
+        `${k * n} ln|x^${n}+${b}| + C`,
+        `${cStr}ln|x^${n}+${b}|`
+      ]);
+      const numX = n === 2 ? '<span class="m">x</span>' : '<span class="m">x</span><sup>2</sup>';
+      return {
+        questionHtml: `计算不定积分：${intHtml()}${fracHtml(`${k === 1 ? '' : k}${numX}`, `<span class="m">x</span><sup>${n}</sup> + ${b}`)} <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          `看分母 x^${n}+${b} 的导数是多少？是 ${n}x^${n - 1}，和分子的幂次正好一样！`,
+          `把 x^${n - 1}dx 凑成 (1/${n}) d(x^${n}+${b})！`,
+          `前面系数合起来是 ${k}/${n} = ${coef}，套 ∫(1/u)du = ln|u|+C。`
+        ],
+        steps: [
+          `因为 d(x^${n}+${b}) = ${n}x^${n - 1}dx，所以 ${k}x^${n - 1}dx = (${k}/${n}) d(x^${n}+${b})。`,
+          `原式 = (${coef}) ∫ [1/(x^${n}+${b})] d(x^${n}+${b}) = ${ans}。`
+        ],
+        mindset: '分子次数正好比分母低 1 次，99% 直接凑 d(分母) 出 ln！'
+      };
+    }
+  },
+  {
+    id: 'c4_l3_ibp', chapter: 4, difficulty: 3, typeTag: '分部积分 (幂×指)',
+    gen() {
+      const a = pick([1, 2, 3]);
+      const ans = a === 1 ? '(x − 1)eˣ + C' : `[(${a}x − 1)/${a * a}]e^(${a}x) + C`;
+      const { options, answerIndex } = makeChoices(ans, [
+        a === 1 ? '(x + 1)eˣ + C' : `[(${a}x + 1)/${a * a}]e^(${a}x) + C`,
+        a === 1 ? 'x eˣ + C' : `(x/${a})e^(${a}x) + C`,
+        a === 1 ? '(1 − x)eˣ + C' : `[(${a}x − 1)/${a}]e^(${a}x) + C`
+      ]);
+      return {
+        questionHtml: `用分部积分法计算：${intHtml()}<span class="m">x e</span><sup>${a === 1 ? '' : a}<span class="m">x</span></sup> <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          '按「反对幂指三」，指数函数在幂函数后面，把 e^(ax)dx 凑成 (1/a) d(e^(ax))！',
+          `套 ∫ u dv = uv − ∫ v du：得 (1/${a})x e^(${a}x) − (1/${a}) ∫ e^(${a}x) dx。`,
+          `再积一次 e^(${a}x) 会再冒出一个 1/${a}，合并通分！`
+        ],
+        steps: [
+          `把 e^(${a}x)dx 凑成 (1/${a}) d(e^(${a}x))。`,
+          `套分部积分：(1/${a})x e^(${a}x) − (1/${a}) ∫ e^(${a}x)dx = (1/${a})x e^(${a}x) − (1/${a * a})e^(${a}x) + C。`,
+          `整理得：${ans}。`
+        ],
+        mindset: '用分部积分算完后，顺手求导检验一下系数，绝对能揪出漏除 a 的小毛病！'
+      };
+    }
+  },
+  {
+    id: 'c4_l4_logpow', chapter: 4, difficulty: 4, typeTag: '思维凑微分 (ln x 与 1/x)',
+    gen() {
+      const n = randInt(2, 5);
+      const ans = `(1/${n + 1})(ln x)^${n + 1} + C`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `(1/${n})(ln x)^${n} + C`,
+        `${n}(ln x)^${n - 1} + C`,
+        `ln|(ln x)^${n}| + C`
+      ]);
+      return {
+        questionHtml: `计算不定积分：${intHtml()}${fracHtml(`(ln <span class="m">x</span>)<sup>${n}</sup>`, '<span class="m">x</span>')} <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          '看到分母上有 x，分子上有 ln x，立刻把 (1/x) dx 打包！',
+          '(1/x) dx = d(ln x)，原式瞬间变成 ∫ u^' + n + ' du！',
+          `套幂函数积分公式 u^(${n + 1})/(${n + 1}) + C，再换回 u = ln x！`
+        ],
+        steps: [
+          `拆出 (1/x)dx = d(ln x)，原式 = ∫ (ln x)^${n} d(ln x)。`,
+          `令 u = ln x，∫ u^${n} du = u^${n + 1}/(${n + 1}) + C = ${ans}。`
+        ],
+        mindset: '高数经典搭配：(1/x)dx = d(ln x)，看到 ln x 和 1/x 同框，不用想直接凑！'
+      };
+    }
+  },
+
+  /* -------- CHAPTER 5 -------- */
+  {
+    id: 'c5_l1_nl', chapter: 5, difficulty: 1, typeTag: '牛顿-莱布尼茨公式',
+    gen() {
+      const a = randInt(1, 3), c = randInt(1, 4), b = randInt(1, 3);
+      const val = a * b * b * b + c * b * b;
+      const ans = String(val);
+      const { options, answerIndex } = makeChoices(ans, [String(val + b), String(3 * a * b * b + 2 * c * b), String(Math.max(1, val - c)), String(val * 2)]);
+      return {
+        questionHtml: `计算定积分：${intHtml('0', b)}(${3 * a}<span class="m">x</span><sup>2</sup> + ${2 * c}<span class="m">x</span>) <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          `先找原函数：${3 * a}x² 的原函数是 ${a === 1 ? '' : a}x³，${2 * c}x 的原函数是 ${c === 1 ? '' : c}x²。`,
+          `套牛顿-莱布尼茨公式 F(${b}) − F(0)。`,
+          `代入 x = ${b}：${a}×${b}³ + ${c}×${b}²！`
+        ],
+        steps: [
+          `原函数 F(x) = ${a === 1 ? '' : a}x³ + ${c === 1 ? '' : c}x²。`,
+          `F(${b}) − F(0) = (${a}×${b ** 3} + ${c}×${b ** 2}) − 0 = ${val}。`
+        ],
+        mindset: '牛顿-莱布尼茨三步：找原函数 → 写竖线上下限 → 上限减下限。'
+      };
+    }
+  },
+  {
+    id: 'c5_l2_oddeven', chapter: 5, difficulty: 2, typeTag: '对称区间偶倍奇零',
+    gen() {
+      const a = pick([1, 2]), p = randInt(2, 7), q = randInt(1, 3), r = randInt(1, 4);
+      const val = 2 * (q * a ** 3 + r * a);
+      const ans = String(val);
+      const { options, answerIndex } = makeChoices(ans, [String(val / 2), '0', String(val + 2 * p), String(val + 4)]);
+      return {
+        questionHtml: `利用对称性计算：${intHtml(`−${a}`, a)}(${p}<span class="m">x</span><sup>3</sup> cos <span class="m">x</span> + ${3 * q}<span class="m">x</span><sup>2</sup> + ${r}) <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          `积分区间 [−${a}, ${a}] 关于原点对称，立刻用「偶倍奇零」！`,
+          `${p}x³·cos x 是奇×偶 = 奇函数，积分直接变 0！`,
+          `剩下偶函数变成 2 × ∫[0 到 ${a}] (${3 * q}x² + ${r}) dx！`
+        ],
+        steps: [
+          `${p}x³cos x 为奇函数，在 [−${a}, ${a}] 上积分为 0。`,
+          `原式 = 2 ∫[0→${a}] (${3 * q}x² + ${r})dx = 2[${q === 1 ? '' : q}x³ + ${r}x]₀^${a} = 2×(${q * a ** 3} + ${r * a}) = ${val}。`
+        ],
+        mindset: '看到 [−a, a] 里的怪兽项（如 x³cos x、x⁵e^(x²)），先判奇偶，奇函数直接一刀砍掉！'
+      };
+    }
+  },
+  {
+    id: 'c5_l3_sub_def', chapter: 5, difficulty: 3, typeTag: '定积分换元换限',
+    gen() {
+      const a = pick([1, 2]), k = randInt(1, 5);
+      const top = a * a + k;
+      const ans = `ln(${fmtFrac(top, k)})`;
+      const { options, answerIndex } = makeChoices(ans, [`ln(${top})`, `2 ln(${fmtFrac(top, k)})`, `½ ln(${fmtFrac(top, k)})`, `ln(${k})`]);
+      return {
+        questionHtml: `计算定积分：${intHtml('0', a)}${fracHtml('2<span class="m">x</span>', `<span class="m">x</span><sup>2</sup> + ${k}`)} <span class="m">dx</span>`,
+        options, answerIndex,
+        hints: [
+          `令 u = x² + ${k}，则 du = 2x dx（分子正好就是 du！）。`,
+          `换元必换限：x = 0 ⇒ u = ${k}；x = ${a} ⇒ u = ${top}！`,
+          `计算 ∫[${k} 到 ${top}] (1/u) du = ln(${top}) − ln(${k}) = ln(${top}/${k})！`
+        ],
+        steps: [
+          `令 u = x² + ${k}，du = 2x dx。新上下限：u 从 ${k} 到 ${top}。`,
+          `原式 = ∫[${k}→${top}] (1/u)du = [ln u]_${k}^${top} = ln ${top} − ln ${k} = ${ans}。`
+        ],
+        mindset: '定积分换元同步改上下限后，彻底忘掉 x，直接用新变量 u 算到底！'
+      };
+    }
+  },
+  {
+    id: 'c5_l3_var_upper', chapter: 5, difficulty: 3, typeTag: '复合变上限积分求导',
+    gen() {
+      const n = pick([2, 3]), a = randInt(1, 4);
+      const aStr = a === 1 ? '' : a;
+      const ans = `${n}x${n === 2 ? '' : '^2'} e^(${aStr}x^${n})`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `e^(${aStr}x^${n})`,
+        `${a * n}x${n === 2 ? '' : '^2'} e^(${aStr}x^${n})`,
+        `e^(${aStr}x)`
+      ]);
+      return {
+        questionHtml: `求导数：${fracHtml('<span class="m">d</span>', '<span class="m">dx</span>')}${intHtml('0', `<span class="m">x</span><sup>${n}</sup>`)}<span class="m">e</span><sup>${aStr}<span class="m">t</span></sup> <span class="m">dt</span>`,
+        options, answerIndex,
+        hints: [
+          '套复合变上限求导公式：[∫₀^{g(x)} f(t)dt]\' = f(g(x)) · g\'(x)！',
+          `第一步把 t 换成上限 x^${n}，得 e^(${aStr}x^${n})。`,
+          `第二步乘以上限的导数 (x^${n})' = ${n}x^${n - 1}（不要对 e 里面的东西再求导哦！）。`
+        ],
+        steps: [
+          `代入上限 x^${n} 得 f(x^${n}) = e^(${aStr}x^${n})。`,
+          `乘以上限导数 (x^${n})' = ${n}x${n === 2 ? '' : '^2'}，得 ${ans}。`
+        ],
+        mindset: '千万记住：变上限求导不是对被积函数求导，而是“把上限代进去 × 上限自己的导数”！'
+      };
+    }
+  },
+  {
+    id: 'c5_l4_geom', chapter: 5, difficulty: 4, typeTag: '定积分几何应用（面积/体积）',
+    gen() {
+      const mode = pick(['area', 'vol']);
+      if (mode === 'area') {
+        const a = randInt(1, 3), k = randInt(1, 3), b = a * k;
+        const ans = fmtFrac(a * k * k * k, 6);
+        const { options, answerIndex } = makeChoices(ans, [fmtFrac(a * k * k * k, 3), fmtFrac(a * k * k, 2), fmtFrac(a * k * k * k, 2), String(k)]);
+        return {
+          questionHtml: `求抛物线 <span class="m">y</span> = ${a === 1 ? '' : a}<span class="m">x</span><sup>2</sup> 与直线 <span class="m">y</span> = ${b === 1 ? '' : b}<span class="m">x</span> 围成封闭图形的面积：`,
+          options, answerIndex,
+          hints: [
+            `联立 ${a}x² = ${b}x，解出两个交点 x = 0 和 x = ${k}。`,
+            `在 [0, ${k}] 上，直线 ${b}x 在抛物线 ${a}x² 上方，所以 S = ∫[0→${k}] (${b}x − ${a}x²) dx。`,
+            `算 [ (${b}/2)x² − (${a}/3)x³ ]₀^${k}！`
+          ],
+          steps: [
+            `求交点：${a}x² = ${b}x ⇒ x = 0 或 x = ${k}。`,
+            `面积 S = ∫[0→${k}] (${b}x − ${a}x²)dx = [(${b}/2)x² − (${a}/3)x³]₀^${k} = ${ans}。`
+          ],
+          mindset: '求平面图形面积三步曲：联立找交点 → 判上下 → ∫(上 − 下)dx！'
+        };
+      }
+      const a = randInt(1, 4), b = randInt(2, 4);
+      const coef = fmtFrac(a * b * b, 2);
+      const ans = `${coef}π`;
+      const { options, answerIndex } = makeChoices(ans, [`${a * b * b}π`, `${fmtFrac(a * b, 2)}π`, `${coef}`]);
+      return {
+        questionHtml: `求曲线 <span class="m">y</span> = <span class="rad">√<span class="rad-body">${a === 1 ? '' : a}<span class="m">x</span></span></span> 在 [0, ${b}] 上绕 <span class="m">x</span> 轴旋转一周所得旋转体的体积：`,
+        options, answerIndex,
+        hints: [
+          '套绕 x 轴旋转体体积公式：V = π ∫[0 到 ' + b + '] [f(x)]² dx（别忘最前面的 π！）。',
+          `[√(${a}x)]² 直接脱掉根号变成 ${a}x！`,
+          `算 π · [${a}/2 · x²]₀^${b}！`
+        ],
+        steps: [
+          `V = π ∫[0→${b}] (√(${a}x))² dx = π ∫[0→${b}] ${a}x dx。`,
+          `= π · (${a}/2) · ${b}² = ${ans}。`
+        ],
+        mindset: '旋转体体积想象成无数片圆饼面积 πr² 叠加，r 就是函数值 f(x)，千万别漏乘 π！'
+      };
+    }
+  },
+
+  /* -------- CHAPTER 6 -------- */
+  {
+    id: 'c6_l1_sep', chapter: 6, difficulty: 1, typeTag: '可分离变量求特解',
+    gen() {
+      const k = pick([-3, -2, 2, 3, 4]), c = randInt(2, 6);
+      const ans = `y = ${c}e^(${k}x)`;
+      const { options, answerIndex } = makeChoices(ans, [`y = e^(${k}x) + ${c - 1}`, `y = ${k}e^(${c}x)`, `y = ${c}e^(${-k}x)`]);
+      return {
+        questionHtml: `求微分方程 <span class="m">y'</span> = ${k}<span class="m">y</span> 满足初始条件 <span class="m">y(0) = ${c}</span> 的特解：`,
+        options, answerIndex,
+        hints: [
+          `分离变量：(1/y) dy = ${k} dx。`,
+          `两边积分得 ln|y| = ${k}x + C₁ ⇒ 通解 y = Ce^(${k}x)。`,
+          `代入 x = 0, y = ${c} 求出 C = ${c}！`
+        ],
+        steps: [
+          `分离变量积分得通解 y = Ce^(${k}x)。`,
+          `由 y(0) = C·e⁰ = ${c} 得 C = ${c}，故特解 y = ${c}e^(${k}x)。`
+        ],
+        mindset: 'y\' = ky 的通解永远是 y = Ce^(kx)，代入 y(0) 瞬间定常数 C！'
+      };
+    }
+  },
+  {
+    id: 'c6_l2_ode2_real', chapter: 6, difficulty: 2, typeTag: '二阶齐次·两不等实根',
+    gen() {
+      const r1 = pick([-3, -2, -1, 1, 2]);
+      let r2 = pick([-2, 1, 2, 3, 4]);
+      if (r2 === r1) r2 = r1 + 2;
+      const p = -(r1 + r2), q = r1 * r2;
+      const eq = `<span class="m">y''</span>${fmtCoeff(p, '<span class="m">y\'</span>', false)}${fmtCoeff(q, '<span class="m">y</span>', false)} = 0`;
+      const fmtE = (r) => r === 1 ? 'eˣ' : (r === -1 ? 'e⁻ˣ' : `e^(${r}x)`);
+      const ans = `y = C₁${fmtE(r1)} + C₂${fmtE(r2)}`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `y = C₁${fmtE(-r1)} + C₂${fmtE(-r2)}`,
+        `y = (C₁ + C₂x)${fmtE(r1)}`,
+        `y = C₁${fmtE(r1)} + C₂${fmtE(r2 + 1)}`
+      ]);
+      return {
+        questionHtml: `求二阶常系数齐次微分方程 ${eq} 的通解：`,
+        options, answerIndex,
+        hints: [
+          `写出特征方程：r² ${fmtCoeff(p, 'r', false)} ${q >= 0 ? '+ ' + q : '− ' + Math.abs(q)} = 0。`,
+          `因式分解求出两个不等实根：r₁ = ${r1}，r₂ = ${r2}。`,
+          '套不等实根通解公式：y = C₁e^(r₁x) + C₂e^(r₂x)！'
+        ],
+        steps: [
+          `特征方程 r² ${fmtCoeff(p, 'r', false)} ${fmtSigned(q)} = 0 ⇒ (r ${fmtSigned(-r1)})(r ${fmtSigned(-r2)}) = 0。`,
+          `解得 r₁ = ${r1}, r₂ = ${r2}，故通解为 ${ans}。`
+        ],
+        mindset: '验根小技巧（韦达定理）：两根之和 = −p，两根之积 = q，1 秒防正负号出错！'
+      };
+    }
+  },
+  {
+    id: 'c6_l3_ode2_rep_comp', chapter: 6, difficulty: 3, typeTag: '二阶齐次·重根与复根',
+    gen() {
+      const mode = pick(['rep', 'comp']);
+      if (mode === 'rep') {
+        const r = pick([-3, -2, 2, 3, 4]);
+        const p = -2 * r, q = r * r;
+        const eq = `<span class="m">y''</span>${fmtCoeff(p, '<span class="m">y\'</span>', false)} + ${q}<span class="m">y</span> = 0`;
+        const ans = `y = (C₁ + C₂x)e^(${r}x)`;
+        const { options, answerIndex } = makeChoices(ans, [
+          `y = C₁e^(${r}x) + C₂e^(${r}x)`,
+          `y = (C₁ + C₂x)e^(${-r}x)`,
+          `y = C₁cos(${Math.abs(r)}x) + C₂sin(${Math.abs(r)}x)`
+        ]);
+        return {
+          questionHtml: `求二阶微分方程 ${eq} 的通解：`,
+          options, answerIndex,
+          hints: [
+            `特征方程是完全平方式：(r ${fmtSigned(-r)})² = 0。`,
+            `出现二重实根 r₁ = r₂ = ${r}！`,
+            '重根必须多乘一个 x：y = (C₁ + C₂x)e^(rx)！'
+          ],
+          steps: [`特征方程 (r ${fmtSigned(-r)})² = 0 ⇒ r₁ = r₂ = ${r}。`, `套重根模板得：${ans}。`],
+          mindset: '看到完全平方特征方程，脑子里立刻跳出括号 (C₁ + C₂x)！'
+        };
+      }
+      const alpha = pick([0, 1, 2]), beta = pick([2, 3, 4]);
+      const p = -2 * alpha, q = alpha * alpha + beta * beta;
+      const eq = `<span class="m">y''</span>${p === 0 ? '' : fmtCoeff(p, '<span class="m">y\'</span>', false)} + ${q}<span class="m">y</span> = 0`;
+      const pre = alpha === 0 ? '' : (alpha === 1 ? 'eˣ' : `e^(${alpha}x)`);
+      const ans = alpha === 0 ? `y = C₁cos(${beta}x) + C₂sin(${beta}x)` : `y = ${pre}(C₁cos(${beta}x) + C₂sin(${beta}x))`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `y = C₁e^(${beta}x) + C₂e^(${-beta}x)`,
+        alpha === 0 ? `y = C₁cos(${q}x) + C₂sin(${q}x)` : `y = e^(${-alpha}x)(C₁cos(${beta}x) + C₂sin(${beta}x))`,
+        `y = (C₁ + C₂x)e^(${alpha || beta}x)`
+      ]);
+      return {
+        questionHtml: `求二阶微分方程 ${eq} 的通解：`,
+        options, answerIndex,
+        hints: [
+          `特征方程判别式 Δ < 0，解出共轭复根 r = ${alpha} ± ${beta}i。`,
+          `实部 α = ${alpha}（放进 e^(αx)），虚部 β = ${beta}（放进 cos βx, sin βx）。`,
+          '套复根通解公式 e^(αx)(C₁cos βx + C₂sin βx)！'
+        ],
+        steps: [
+          `特征方程 r² ${p === 0 ? '' : fmtCoeff(p, 'r', false)} + ${q} = 0 ⇒ r = ${alpha} ± ${beta}i。`,
+          `套共轭复根模板得：${ans}。`
+        ],
+        mindset: '实部管指数 e^(αx)，虚部管三角 cos βx、sin βx，绝不混用！'
+      };
+    }
+  },
+  {
+    id: 'c6_l4_linear1', chapter: 6, difficulty: 4, typeTag: '一阶线性微分方程',
+    gen() {
+      const a = randInt(1, 4), b = randInt(1, 5);
+      const aStr = a === 1 ? '' : a;
+      const bStr = b === 1 ? '' : b;
+      const ans = `y = (${bStr}x + C)e^(−${aStr}x)`;
+      const { options, answerIndex } = makeChoices(ans, [
+        `y = (${bStr}x + C)e^(${aStr}x)`,
+        `y = ${bStr}x e^(−${aStr}x) + C`,
+        `y = (${bStr} + C)e^(−${aStr}x)`
+      ]);
+      return {
+        questionHtml: `求一阶线性微分方程 <span class="m">y'</span> + ${aStr}<span class="m">y</span> = ${bStr}<span class="m">e</span><sup>−${aStr}<span class="m">x</span></sup> 的通解：`,
+        options, answerIndex,
+        hints: [
+          `对照标准式 y' + P(x)y = Q(x)，认出 P = ${a}，Q = ${bStr}e^(−${aStr}x)。`,
+          `算 ∫ Pdx = ${aStr}x，所以 e^(∫Pdx) = e^(${aStr}x)，正好和 Q 里的 e^(−${aStr}x) 乘成 1！`,
+          `套公式 y = e^(−${aStr}x)(∫ ${b} dx + C)（注意 C 也在括号里乘着 e^(−${aStr}x)！）。`
+        ],
+        steps: [
+          `P(x) = ${a}, Q(x) = ${bStr}e^(−${aStr}x)，∫ Pdx = ${aStr}x。`,
+          `代入通解公式：y = e^(−${aStr}x)(∫ ${bStr}e^(−${aStr}x)·e^(${aStr}x) dx + C) = (${bStr}x + C)e^(−${aStr}x)。`
+        ],
+        mindset: '一阶线性方程最常错的一笔：常数 C 必须留在括号里面，一起乘外面的 e^(−∫Pdx)！'
+      };
+    }
+  }
+];
+
+/* ========= Question Generator API ========= */
+GS.generateQuestion = function (chapterFilter, diffFilter) {
+  let pool = GS.GENERATORS.slice();
+  if (chapterFilter && chapterFilter !== 0) pool = pool.filter((g) => g.chapter === chapterFilter);
+  if (diffFilter && diffFilter !== 0) pool = pool.filter((g) => g.difficulty === diffFilter);
+  if (!pool.length) pool = GS.GENERATORS.slice();
+
+  const tpl = pick(pool);
+  const q = tpl.gen();
+  return {
+    id: `${tpl.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    chapter: tpl.chapter,
+    difficulty: tpl.difficulty,
+    typeTag: tpl.typeTag,
+    ...q
+  };
+};
+
+/* ========= Infinite Practice Arena Renderer ========= */
+GS.pracState = {
+  chapter: 0,
+  diff: 0,
+  mode: 'endless', // 'endless' | 'quiz10'
+  currentQ: null,
+  revealedHints: 0,
+  selectedOpt: null,
+  sessionTotal: 0,
+  sessionCorrect: 0,
+  // 10-question mock exam state
+  examQs: [],
+  examIdx: 0,
+  examAnswers: []
+};
+
+GS.renderPracticeView = function (container, opts) {
+  if (opts) {
+    if (opts.chapter !== undefined) GS.pracState.chapter = opts.chapter;
+    if (opts.diff !== undefined) GS.pracState.diff = opts.diff;
+    GS.pracState.mode = 'endless';
+    GS.pracState.currentQ = GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff);
+    GS.pracState.revealedHints = 0;
+    GS.pracState.selectedOpt = null;
+  }
+  if (!GS.pracState.currentQ) {
+    GS.pracState.currentQ = GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff);
+  }
+
+  const chBtns = [
+    `<button class="seg-btn ${GS.pracState.chapter === 0 ? 'active' : ''}" data-pch="0">全6章综合</button>`,
+    ...GS.CHAPTERS.map((c) => `<button class="seg-btn ${GS.pracState.chapter === c.id ? 'active' : ''}" data-pch="${c.id}">第${c.id}章 ${c.short}</button>`)
+  ].join('');
+
+  const diffLabels = ['全部难度', 'L1 零基础保底', 'L2 课本常规', 'L3 期末变型', 'L4 思维压轴'];
+  const diffBtns = diffLabels.map((lbl, idx) =>
+    `<button class="seg-btn ${GS.pracState.diff === idx ? 'active' : ''}" data-pdiff="${idx}">${lbl}</button>`
+  ).join('');
+
+  let arenaHtml = '';
+  if (GS.pracState.mode === 'endless') {
+    const q = GS.pracState.currentQ;
+    const letters = ['A', 'B', 'C', 'D'];
+    const optsHtml = q.options.map((o, idx) => {
+      let cls = '';
+      if (GS.pracState.selectedOpt !== null) {
+        if (idx === q.answerIndex) cls = 'correct';
+        else if (idx === GS.pracState.selectedOpt) cls = 'wrong';
+      }
+      return `<button class="opt-btn ${cls}" data-popt="${idx}" ${GS.pracState.selectedOpt !== null ? 'disabled' : ''}>
+        <span class="opt-letter">${letters[idx]}</span><span>${o}</span>
+      </button>`;
+    }).join('');
+
+    const hintsHtml = q.hints.slice(0, GS.pracState.revealedHints).map((h, i) =>
+      `<div class="hint-card"><strong>💡 第 ${i + 1} 级提示：</strong>${h}</div>`
+    ).join('');
+
+    const solHtml = GS.pracState.selectedOpt !== null ? `
+      <div class="solution-panel">
+        <div class="sol-verdict ${GS.pracState.selectedOpt === q.answerIndex ? 'ok' : 'no'}">
+          ${GS.pracState.selectedOpt === q.answerIndex ? '✅ 漂亮！答对了！' : '❌ 没关系，已自动存入错题本！看每一步是怎么推出来的：'}
+        </div>
+        ${q.steps.map((s, i) => `<div class="step-row"><span class="step-badge">第 ${i + 1} 步</span>${s}</div>`).join('')}
+        <div class="mindset-box"><strong>🧠 思维复盘：</strong>${q.mindset}</div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
+          <button class="btn" id="p-bookmark">📌 收藏本题到错题本</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="p-same-type">🔁 同题型换数字再刷 1 道</button>
+            <button class="btn btn-primary" id="p-next">下一道新变型题 →</button>
+          </div>
+        </div>
+      </div>
+    ` : '';
+
+    arenaHtml = `
+      <div class="q-arena">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="pill-tag">第 ${q.chapter} 章 · ${GS.CHAPTERS[q.chapter - 1].short}</span>
+            <span class="diff-tag diff-${q.difficulty}">${diffLabels[q.difficulty]}</span>
+            <span class="type-tag">${q.typeTag}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);font-family:var(--font-mono);">
+            本次刷题：${GS.pracState.sessionCorrect}/${GS.pracState.sessionTotal} 题对
+          </div>
+        </div>
+
+        <div class="q-prompt">${q.questionHtml}</div>
+        <div class="opt-grid">${optsHtml}</div>
+
+        <div class="hints-zone">
+          <div class="hint-controls">
+            ${GS.pracState.revealedHints < 3
+              ? `<button class="btn" id="p-hint">💡 解锁第 ${GS.pracState.revealedHints + 1} / 3 级提示</button>`
+              : `<span style="font-size:13px;color:var(--muted)">全部 3 级提示已展开</span>`}
+            ${GS.pracState.selectedOpt === null ? `<button class="btn" id="p-giveup">👁️ 不会做，直接看步骤</button>` : ''}
+            <button class="btn" id="p-skip">🔀 换一道变型</button>
+          </div>
+          ${hintsHtml}
+        </div>
+        ${solHtml}
+      </div>
+    `;
+  } else {
+    // 10-question mini mock exam mode
+    const doneAll = GS.pracState.examAnswers.every((a) => a !== null);
+    if (doneAll && GS.pracState.examIdx >= GS.pracState.examQs.length) {
+      const right = GS.pracState.examQs.filter((q, i) => GS.pracState.examAnswers[i] === q.answerIndex).length;
+      const reviewHtml = GS.pracState.examQs.map((q, i) => {
+        const ok = GS.pracState.examAnswers[i] === q.answerIndex;
+        return `
+          <div class="card-soft" style="margin-bottom:10px;border-left:4px solid ${ok ? 'var(--success)' : 'var(--danger)'}">
+            <div style="font-weight:700;margin-bottom:6px;">第 ${i + 1} 题（${ok ? '✅ 正确' : '❌ 错误，已入错题本'}）· ${q.typeTag}</div>
+            <div style="margin-bottom:6px;">${q.questionHtml}</div>
+            <div style="font-size:13.5px;color:var(--muted)">正确答案：<strong>${q.options[q.answerIndex]}</strong> &nbsp;|&nbsp; ${q.steps.join(' ')}</div>
+          </div>
+        `;
+      }).join('');
+      arenaHtml = `
+        <div class="q-arena">
+          <h2 style="margin:0 0 8px;">🏁 10 题随堂模考成绩：${right * 10} 分（答对 ${right} / 10 题）</h2>
+          <p style="color:var(--muted);margin-bottom:16px;">${right >= 8 ? '🎉 很稳！可以尝试提高一档难度挑战 L3/L4 变型题！' : '💪 错题已经全部自动收录进「错题与雷达图」，先看下面复盘！'}</p>
+          <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="exam-restart">🔁 再抽一套全新 10 题模考</button>
+            <button class="btn" id="exam-exit">回到无限单题模式</button>
+          </div>
+          ${reviewHtml}
+        </div>
+      `;
+    } else {
+      const idx = GS.pracState.examIdx;
+      const q = GS.pracState.examQs[idx];
+      const chosen = GS.pracState.examAnswers[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optsHtml = q.options.map((o, oIdx) => `
+        <button class="opt-btn ${chosen === oIdx ? 'correct' : ''}" data-eopt="${oIdx}">
+          <span class="opt-letter">${letters[oIdx]}</span><span>${o}</span>
+        </button>
+      `).join('');
+      const navDots = GS.pracState.examQs.map((_, i) => `
+        <button class="seg-btn ${i === idx ? 'active' : ''}" data-ejump="${i}" style="${GS.pracState.examAnswers[i] !== null && i !== idx ? 'border-color:var(--success);color:var(--success)' : ''}">${i + 1}</button>
+      `).join('');
+
+      arenaHtml = `
+        <div class="q-arena">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="pill-tag">📝 10 题随堂模考 · 第 ${idx + 1} / 10 题</span>
+              <span class="diff-tag diff-${q.difficulty}">${diffLabels[q.difficulty]}</span>
+              <span class="type-tag">${q.typeTag}</span>
+            </div>
+            <button class="btn" id="exam-exit">退出模考</button>
+          </div>
+          <div class="filter-group" style="margin-bottom:16px;">${navDots}</div>
+          <div class="q-prompt">${q.questionHtml}</div>
+          <div class="opt-grid">${optsHtml}</div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <button class="btn" id="exam-prev" ${idx === 0 ? 'disabled' : ''}>← 上一题</button>
+            <div style="display:flex;gap:8px;">
+              ${idx < 9 ? `<button class="btn btn-primary" id="exam-next">下一题 →</button>` : ''}
+              <button class="btn btn-accent" id="exam-submit">✅ 交卷判分</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="filter-bar">
+      <div style="width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <div class="filter-group">
+          <span class="filter-label">章节：</span>${chBtns}
+        </div>
+        <button class="btn btn-purple" id="start-exam-10">⏱️ 按当前筛选生成「10 题模拟卷」</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">难度：</span>${diffBtns}
+      </div>
+    </div>
+    ${arenaHtml}
+  `;
+
+  // Filter bindings
+  container.querySelectorAll('[data-pch]').forEach((b) => {
+    b.addEventListener('click', () => {
+      GS.pracState.chapter = parseInt(b.dataset.pch, 10);
+      GS.pracState.mode = 'endless';
+      GS.pracState.currentQ = GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff);
+      GS.pracState.revealedHints = 0;
+      GS.pracState.selectedOpt = null;
+      GS.renderPracticeView(container);
+    });
+  });
+
+  container.querySelectorAll('[data-pdiff]').forEach((b) => {
+    b.addEventListener('click', () => {
+      GS.pracState.diff = parseInt(b.dataset.pdiff, 10);
+      GS.pracState.mode = 'endless';
+      GS.pracState.currentQ = GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff);
+      GS.pracState.revealedHints = 0;
+      GS.pracState.selectedOpt = null;
+      GS.renderPracticeView(container);
+    });
+  });
+
+  const startExam = () => {
+    GS.pracState.mode = 'quiz10';
+    GS.pracState.examQs = Array.from({ length: 10 }, () => GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff));
+    GS.pracState.examAnswers = new Array(10).fill(null);
+    GS.pracState.examIdx = 0;
+    GS.renderPracticeView(container);
+  };
+  container.querySelector('#start-exam-10').addEventListener('click', startExam);
+
+  // Endless mode events
+  if (GS.pracState.mode === 'endless') {
+    const q = GS.pracState.currentQ;
+    container.querySelectorAll('[data-popt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const idx = parseInt(b.dataset.popt, 10);
+        GS.pracState.selectedOpt = idx;
+        GS.pracState.sessionTotal += 1;
+        const ok = idx === q.answerIndex;
+        if (ok) GS.pracState.sessionCorrect += 1;
+        GS.Analytics.recordAttempt(q.chapter, q.difficulty, ok);
+        if (!ok) {
+          GS.Analytics.addWrongQuestion(q);
+          GS.showToast('答错已自动收录到错题本！');
+        }
+        GS.renderPracticeView(container);
+      });
+    });
+
+    const hintBtn = container.querySelector('#p-hint');
+    if (hintBtn) hintBtn.addEventListener('click', () => { GS.pracState.revealedHints += 1; GS.renderPracticeView(container); });
+
+    const giveupBtn = container.querySelector('#p-giveup');
+    if (giveupBtn) {
+      giveupBtn.addEventListener('click', () => {
+        GS.pracState.selectedOpt = -1;
+        GS.pracState.sessionTotal += 1;
+        GS.Analytics.recordAttempt(q.chapter, q.difficulty, false);
+        GS.Analytics.addWrongQuestion(q);
+        GS.renderPracticeView(container);
+      });
+    }
+
+    const nextQ = () => {
+      GS.pracState.currentQ = GS.generateQuestion(GS.pracState.chapter, GS.pracState.diff);
+      GS.pracState.revealedHints = 0;
+      GS.pracState.selectedOpt = null;
+      GS.renderPracticeView(container);
+    };
+    const skipBtn = container.querySelector('#p-skip');
+    if (skipBtn) skipBtn.addEventListener('click', nextQ);
+    const nextBtn = container.querySelector('#p-next');
+    if (nextBtn) nextBtn.addEventListener('click', nextQ);
+
+    const sameBtn = container.querySelector('#p-same-type');
+    if (sameBtn) {
+      sameBtn.addEventListener('click', () => {
+        const tpl = GS.GENERATORS.find((g) => g.typeTag === q.typeTag && g.chapter === q.chapter);
+        if (tpl) {
+          const fresh = tpl.gen();
+          GS.pracState.currentQ = {
+            id: `${tpl.id}_${Date.now()}`,
+            chapter: tpl.chapter,
+            difficulty: tpl.difficulty,
+            typeTag: tpl.typeTag,
+            ...fresh
+          };
+          GS.pracState.revealedHints = 0;
+          GS.pracState.selectedOpt = null;
+          GS.renderPracticeView(container);
+        } else nextQ();
+      });
+    }
+
+    const bmBtn = container.querySelector('#p-bookmark');
+    if (bmBtn) {
+      bmBtn.addEventListener('click', () => {
+        GS.Analytics.addWrongQuestion(q);
+        GS.showToast('已收藏到错题本！');
+      });
+    }
+  } else {
+    // Exam mode events
+    const exitBtn = container.querySelector('#exam-exit');
+    if (exitBtn) exitBtn.addEventListener('click', () => { GS.pracState.mode = 'endless'; GS.renderPracticeView(container); });
+    const restartBtn = container.querySelector('#exam-restart');
+    if (restartBtn) restartBtn.addEventListener('click', startExam);
+
+    container.querySelectorAll('[data-eopt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        GS.pracState.examAnswers[GS.pracState.examIdx] = parseInt(b.dataset.eopt, 10);
+        GS.renderPracticeView(container);
+      });
+    });
+    container.querySelectorAll('[data-ejump]').forEach((b) => {
+      b.addEventListener('click', () => { GS.pracState.examIdx = parseInt(b.dataset.ejump, 10); GS.renderPracticeView(container); });
+    });
+    const prev = container.querySelector('#exam-prev');
+    if (prev) prev.addEventListener('click', () => { GS.pracState.examIdx -= 1; GS.renderPracticeView(container); });
+    const next = container.querySelector('#exam-next');
+    if (next) next.addEventListener('click', () => { GS.pracState.examIdx += 1; GS.renderPracticeView(container); });
+    const submit = container.querySelector('#exam-submit');
+    if (submit) {
+      submit.addEventListener('click', () => {
+        GS.pracState.examQs.forEach((q, i) => {
+          const ok = GS.pracState.examAnswers[i] === q.answerIndex;
+          GS.Analytics.recordAttempt(q.chapter, q.difficulty, ok);
+          if (!ok) GS.Analytics.addWrongQuestion(q);
+        });
+        GS.pracState.examAnswers = GS.pracState.examAnswers.map((a) => (a === null ? -1 : a));
+        GS.pracState.examIdx = GS.pracState.examQs.length;
+        GS.renderPracticeView(container);
+      });
+    }
+  }
+};
+
+
+window.GS = window.GS || {};
+
+GS.activeView = 'home';
+
+GS.showToast = function (msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(GS._toastTimer);
+  GS._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+};
+
+GS.updateNavBadges = function () {
+  const cnt = GS.Analytics.getWrongQuestions().length;
+  ['nav-wrong-badge', 'mob-wrong-badge'].forEach((id) => {
+    const badge = document.getElementById(id);
+    if (!badge) return;
+    if (cnt > 0) {
+      badge.style.display = 'inline-block';
+      badge.textContent = cnt > 99 ? '99+' : cnt;
+    } else {
+      badge.style.display = 'none';
+    }
+  });
+};
+
+GS.renderHomeView = function (container) {
+  const st = GS.Analytics.getStats();
+  const weakCh = GS.CHAPTERS[st.weakestChapter - 1];
+
+  const chCards = GS.CHAPTERS.map((c) => {
+    const cs = st.chapters[c.id];
+    return `
+      <div class="ch-card">
+        <div>
+          <div class="ch-head">
+            <span class="ch-title">${c.title}</span>
+            <span style="font-size:12px;font-family:var(--font-mono);color:var(--primary);font-weight:700">${cs.total > 0 ? cs.pct + '%' : '未刷'}</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 10px;">${c.desc}</p>
+          <div class="progress-track"><div class="progress-fill" style="width:${cs.pct}%"></div></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+          <button class="seg-btn" data-home-lesson="${c.id}">📖 精讲</button>
+          <button class="seg-btn" data-home-var="${c.id}">🧠 一题多变</button>
+          <button class="seg-btn active" data-home-prac="${c.id}">♾️ 刷题</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="hero-banner">
+      <div>
+        <span class="pill-tag">大一上半学期 · 同济《高等数学》上册全套</span>
+        <h1>零基础也能刷通高数：看图懂直觉，变型开思维</h1>
+        <p>专为“基础弱、题型一变就懵”打造的刷题网站：<strong>6 章互动图解 + 48 道「一题多变」递进思维链 + 31 类参数化无限题库（数千道不重样变型）+ 3 级渐进提示 + 错题本与雷达图</strong>。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" id="hero-start-prac">♾️ 立即开始无限刷题</button>
+          <button class="btn btn-purple" id="hero-start-var">🧠 进入「一题多变」思维馆</button>
+          <button class="btn" id="hero-start-diff">📖 从最关心的第 2 章「微分」看起</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px;">
+      <div class="stat-card">
+        <div class="stat-label">累计刷题量</div>
+        <div class="stat-value" style="color:var(--primary)">${st.total}</div>
+        <div class="stat-sub">综合正确率 ${st.accuracy}%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">「一题多变」已吃透</div>
+        <div class="stat-value" style="color:var(--purple)">${st.masteredCount} / 48</div>
+        <div class="stat-sub">12 组母题 × 4 阶递进</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待攻克错题</div>
+        <div class="stat-value" style="color:var(--danger)">${st.wrongCount}</div>
+        <div class="stat-sub">答错自动收录、支持原地重做</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">当前建议主攻</div>
+        <div class="stat-value" style="font-size:18px;margin-top:8px;color:var(--accent)">第 ${weakCh.id} 章·${weakCh.short}</div>
+        <div class="stat-sub"><a href="#" id="hero-weak-link" style="color:var(--primary);text-decoration:none;font-weight:700">点此去 L1 补基础 →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h3 style="margin:0;">📚 6 大核心章节快速入口（按同济上册顺序）</h3>
+        <span style="font-size:13px;color:var(--muted)">推荐节奏：先看图解 3 分钟 → 练 1 组一题多变 → 刷 10 道无限题库</span>
+      </div>
+      <div class="grid-3">${chCards}</div>
+    </div>
+  `;
+
+  container.querySelector('#hero-start-prac').addEventListener('click', () => GS.navigate('practice'));
+  container.querySelector('#hero-start-var').addEventListener('click', () => GS.navigate('variations'));
+  container.querySelector('#hero-start-diff').addEventListener('click', () => GS.navigate('lessons', { chapter: 2 }));
+  container.querySelector('#hero-weak-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    GS.navigate('practice', { chapter: weakCh.id, diff: 1 });
+  });
+
+  container.querySelectorAll('[data-home-lesson]').forEach((b) =>
+    b.addEventListener('click', () => GS.navigate('lessons', { chapter: parseInt(b.dataset.homeLesson, 10) }))
+  );
+  container.querySelectorAll('[data-home-var]').forEach((b) =>
+    b.addEventListener('click', () => GS.navigate('variations', { chapter: parseInt(b.dataset.homeVar, 10) }))
+  );
+  container.querySelectorAll('[data-home-prac]').forEach((b) =>
+    b.addEventListener('click', () => GS.navigate('practice', { chapter: parseInt(b.dataset.homePrac, 10), diff: 0 }))
+  );
+};
+
+/* ========= Main Router ========= */
+GS.navigate = function (viewName, opts) {
+  GS.activeView = viewName;
+  document.querySelectorAll('.nav-tab, .mtab').forEach((t) => t.classList.toggle('active', t.dataset.view === viewName));
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const container = document.getElementById(`view-${viewName}`);
+  if (viewName === 'home') GS.renderHomeView(container);
+  else if (viewName === 'lessons') GS.renderLessonsView(container, opts && opts.chapter);
+  else if (viewName === 'variations') GS.renderVariationsView(container, opts);
+  else if (viewName === 'practice') GS.renderPracticeView(container, opts);
+  else if (viewName === 'wrongbook') GS.Analytics.renderWrongBookView(container);
+
+  GS.updateNavBadges();
+};
+
+/* ========= Boot App ========= */
+document.addEventListener('DOMContentLoaded', () => {
+  // Nav tabs (desktop topbar + mobile bottom tabbar)
+  document.querySelectorAll('.nav-tab, .mtab').forEach((btn) => {
+    btn.addEventListener('click', () => GS.navigate(btn.dataset.view));
+  });
+  document.querySelector('.brand').addEventListener('click', () => GS.navigate('home'));
+
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-btn');
+  const savedTheme = localStorage.getItem('gaoshu_theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.classList.add('dark');
+    themeBtn.textContent = '☀️ 浅色';
+  }
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    themeBtn.textContent = dark ? '☀️ 浅色' : '🌙 深色';
+    localStorage.setItem('gaoshu_theme', dark ? 'dark' : 'light');
+  });
+
+  // Formula Drawer
+  const drawer = document.getElementById('formula-drawer');
+  const backdrop = document.getElementById('formula-backdrop');
+  const fBody = document.getElementById('formula-body');
+  const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+
+  document.getElementById('formula-btn').addEventListener('click', openDrawer);
+  document.getElementById('formula-close').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  function setFormulaTab(key) {
+    document.querySelectorAll('#formula-tabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.ftab === key));
+    fBody.innerHTML = GS.FORMULA_TABS[key] || '';
+  }
+  document.querySelectorAll('#formula-tabs .seg-btn').forEach((b) => {
+    b.addEventListener('click', () => setFormulaTab(b.dataset.ftab));
+  });
+  setFormulaTab('lim');
+
+  // Initial render
+  GS.navigate('home');
+});
+
+</script>
+</body>
+</html>
